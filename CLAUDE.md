@@ -77,7 +77,7 @@ Valeurs pour les tokens primitifs (les noms sémantiques sont à caler sur ceux 
 | `strip` / `strip-text` | `#5E2750` / `#FFFFFF` | barres de titre des panneaux |
 | `accent` | `#E95420` | orange Ubuntu : sélection, liens actifs, bouton principal |
 | `on-accent` | `#2C001E` | texte posé sur l'accent |
-| `accent-ink` | `#B8400F` | texte orange sur fond clair (l'accent pur ne passe pas AA en petit texte) |
+| `accent-ink` | `#B03D0E` | texte orange sur fond clair (l'accent pur ne passe pas AA en petit texte) |
 | `border` | `#CDBFC7` | contours, séparateurs |
 | `selected-row` | `#F1E1D8` | ligne sélectionnée dans un tableau |
 | `terminal-bg` / `terminal-fg` / `terminal-prompt` | `#300A24` / `#EEEEEC` / `#8AE234` | panneau terminal |

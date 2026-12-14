@@ -1,0 +1,143 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+import { MdHeading } from "./Text";
+
+/** Bloc à contour fin (post-mortem : ce qui a marché / coincé / ce que j'en garde). */
+export function Note({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5 border border-border bg-surface p-4">
+      <MdHeading>{title}</MdHeading>
+      <p className="m-0">{children}</p>
+    </div>
+  );
+}
+
+/** Grille de blocs : empilés sur mobile, en colonnes au-delà. */
+export function NoteGrid({ children }: { children: ReactNode }) {
+  return <div className="grid grid-cols-1 gap-2 p-4 md:grid-cols-3">{children}</div>;
+}
+
+export interface ChecklistItem {
+  label: string;
+  done: boolean;
+}
+
+/** Liste de cases à cocher en lecture seule (TODO.md). */
+export function Checklist({ items }: { items: ChecklistItem[] }) {
+  return (
+    <ul className="m-0 flex list-none flex-col gap-2.5 px-5 py-4.5">
+      {items.map((item) => (
+        <li key={item.label} className="flex items-start gap-2.5">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mt-1 flex size-4 shrink-0 items-center justify-center border text-micro leading-none font-bold",
+              item.done ? "border-accent bg-accent text-on-accent" : "border-foreground",
+            )}
+          >
+            {item.done ? "✓" : ""}
+          </span>
+          <span className={cn(item.done && "text-muted line-through")}>
+            <span className="sr-only">{item.done ? "fait : " : "à faire : "}</span>
+            {item.label}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Liste à puces simple dans un panneau (construit.md). */
+export function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="m-0 flex list-disc flex-col gap-1 py-4 pr-5 pl-10">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+interface CaptureProps {
+  /** Chemin déjà préfixé par withBasePath. Sans image : un emplacement en attente. */
+  src?: string;
+  alt: string;
+}
+
+/** Illustration de projet en 21/9. */
+export function Capture({ src, alt }: CaptureProps) {
+  if (!src) {
+    return (
+      <div className="flex aspect-capture w-full items-center justify-center bg-placeholder font-mono text-ui text-muted">
+        {alt}
+      </div>
+    );
+  }
+  // eslint-disable-next-line @next/next/no-img-element -- export statique, pas d'optimisation d'image
+  return <img src={src} alt={alt} className="block aspect-capture w-full object-cover" loading="lazy" />;
+}
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+/** Fil d'Ariane en mono : « projets / tristik ». */
+export function Breadcrumb({ items }: { items: Crumb[] }) {
+  return (
+    <nav aria-label="Fil d'Ariane" className="font-mono text-caption text-muted">
+      {items.map((item, i) => (
+        <span key={item.label}>
+          {i > 0 && " / "}
+          {item.href ? (
+            <Link href={item.href} className="hover:text-accent-ink">
+              {item.label}
+            </Link>
+          ) : (
+            <span aria-current="page">{item.label}</span>
+          )}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+interface PagerLink {
+  href: string;
+  label: string;
+}
+
+/** Navigation projet précédent / suivant, en tuiles. */
+export function Pager({ prev, next }: { prev?: PagerLink; next?: PagerLink }) {
+  return (
+    <nav aria-label="Autres projets" className="flex gap-tile">
+      {prev && <PagerItem link={prev} hint="← projet précédent" align="start" />}
+      {next && <PagerItem link={next} hint="projet suivant →" align="end" />}
+    </nav>
+  );
+}
+
+function PagerItem({ link, hint, align }: { link: PagerLink; hint: string; align: "start" | "end" }) {
+  return (
+    <Link
+      href={link.href}
+      className={cn(
+        "flex flex-1 flex-col bg-surface px-4 py-3 text-foreground no-underline hover:bg-selected-row",
+        align === "end" && "items-end text-right",
+      )}
+    >
+      <span className="font-mono text-caption text-muted">{hint}</span>
+      <span className="font-bold">{link.label}</span>
+    </Link>
+  );
+}
+
+/** Lien discret en mono : « ouvrir dans le graphe → ». */
+export function MonoLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="font-mono text-caption hover:text-accent-ink">
+      {children}
+    </Link>
+  );
+}

@@ -1,0 +1,52 @@
+import Link from "next/link";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+export type ButtonVariant = "primary" | "secondary";
+
+const base =
+  "inline-flex min-h-touch items-center gap-2 px-4.5 text-body no-underline rounded-theme transition-colors";
+
+const variants: Record<ButtonVariant, string> = {
+  primary: "bg-accent text-on-accent font-bold hover:bg-foreground hover:text-surface",
+  secondary: "border border-foreground text-foreground hover:bg-foreground hover:text-surface",
+};
+
+export function buttonClasses(variant: ButtonVariant = "primary", className?: string): string {
+  return cn(base, variants[variant], className);
+}
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+}
+
+/** Bouton d'action. Principal : plein orange. Secondaire : contour. */
+export function Button({ variant = "primary", className, type = "button", ...props }: ButtonProps) {
+  return <button type={type} className={buttonClasses(variant, className)} {...props} />;
+}
+
+interface ButtonLinkProps {
+  href: string;
+  variant?: ButtonVariant;
+  /** Lien hors du site (dépôt, prod) : ouvert tel quel, sans next/link. */
+  external?: boolean;
+  className?: string;
+  children: ReactNode;
+}
+
+/** Lien qui a l'apparence d'un bouton (« voir le projet », « code source »…). */
+export function ButtonLink({ href, variant = "primary", external = false, className, children }: ButtonLinkProps) {
+  const classes = buttonClasses(variant, className);
+  if (external) {
+    return (
+      <a href={href} className={classes} rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={classes}>
+      {children}
+    </Link>
+  );
+}

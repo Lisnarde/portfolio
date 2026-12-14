@@ -1,0 +1,68 @@
+/*
+ * Styles de base et utilitaires que Tailwind ne couvre pas.
+ * N'utilise que les variables de theme.css.
+ */
+
+@layer base {
+  html {
+    background: var(--frame);
+  }
+
+  body {
+    background: var(--frame);
+    color: var(--foreground);
+    font-family: --theme(--font-sans);
+    font-size: --theme(--text-body);
+    line-height: --theme(--text-body--line-height);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Quadrillage léger des panneaux de croquis */
+@utility bg-sketch-grid {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* Colonnes du gabarit en tuiles : principale large, latérale qui passe dessous */
+@utility tile-main {
+  flex: 999 1 --theme(--container-main);
+  min-width: 0;
+}
+
+@utility tile-side {
+  flex: 1 1 --theme(--container-side);
+  min-width: 0;
+}
+
+/* Défilement horizontal sans barre visible (onglets et filtres sur mobile) */
+@utility scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+}

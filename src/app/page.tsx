@@ -1,7 +1,19 @@
+import { Heading, Lead, Pane, PaneBody, StatusBar, TileLayout } from "@/components/ui";
+
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center p-8">
-      <h1 className="text-4xl font-semibold tracking-tight">Portfolio Bastien</h1>
-    </main>
+    <>
+      <TileLayout
+        main={
+          <Pane title="~/README.md" variant="active" grow>
+            <PaneBody padding="lg">
+              <Heading>Salut, moi c&apos;est Bastien.</Heading>
+              <Lead>Étudiant en BUT info, en alternance chez Helfrich. Le site est en construction.</Lead>
+            </PaneBody>
+          </Pane>
+        }
+      />
+      <StatusBar items={["~/README.md"]} />
+    </>
   );
 }

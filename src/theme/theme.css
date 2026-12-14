@@ -1,38 +1,207 @@
 /*
- * Thème du site : seul endroit où l'on définit couleurs, polices, rayons…
- * Les composants n'utilisent que les classes Tailwind générées à partir
- * de ces variables (bg-background, text-foreground, text-accent, font-sans…).
+ * Thème du site : seul endroit où l'on définit couleurs, typo, espacements…
+ * Tiré des maquettes « style E » (bureau en tuiles, palette Ubuntu).
+ *
+ * Trois étages :
+ *   1. primitifs   (--ubuntu-*, --aubergine-*…) : la palette brute, jamais
+ *      utilisée dans les composants ;
+ *   2. sémantiques (--frame, --surface, --accent…) : le rôle, qui pointe vers
+ *      un primitif. Le graphe Cytoscape les lit via getComputedStyle ;
+ *   3. @theme : expose les sémantiques à Tailwind (bg-surface, text-muted…).
+ *      Les échelles par défaut de Tailwind (couleurs, polices, tailles…) sont
+ *      vidées : seules les classes listées ici existent.
+ *
+ * Changer de palette = changer l'étage 2 (ou ajouter un bloc [data-palette]).
  */
 
+/* ── 1. Primitifs ───────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted: #5c5c5c;
-  --accent: #e95420;
-  --surface: #f4f4f5;
-  --border: #e4e4e7;
-  --radius: 0.75rem;
+  /* Ubuntu */
+  --ubuntu-orange: #e95420;
+  --ubuntu-orange-ink: #b03d0e; /* orange assombri : AA sur fond clair et sur la ligne sélectionnée */
+  --aubergine-950: #2c001e;
+  --aubergine-925: #300a24; /* terminal Ubuntu */
+  --aubergine-900: #3d0f2e;
+  --aubergine-800: #4e2a3f;
+  --aubergine-700: #5e2750;
+  --aubergine-600: #6b3a5c;
+  --aubergine-300: #cdbfc7;
+  --aubergine-200: #e7d8e2;
+  --aubergine-100: #eae2e6;
+  --warm-50: #f7f4f2;
+  --warm-100: #f1e1d8;
+  --white: #ffffff;
+  --tango-white: #eeeeec;
+  --tango-green: #8ae234;
+  --tango-yellow: #fce94f;
+  --ink-alpha-6: rgba(0, 0, 0, 0.055);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --muted: #a1a1aa;
-    --accent: #f26b3a;
-    --surface: #18181b;
-    --border: #27272a;
+/* ── 2. Sémantiques ─────────────────────────────────────────────────────── */
+:root {
+  /* cadre (fond derrière les panneaux, barres du haut et du bas) */
+  --frame: var(--aubergine-950);
+  --frame-text: var(--aubergine-200);
+  --search-bg: var(--aubergine-900);
+  --search-border: var(--aubergine-600);
+
+  /* panneaux */
+  --surface: var(--warm-50);
+  --foreground: var(--aubergine-950);
+  --muted: var(--aubergine-800);
+  --border: var(--aubergine-300);
+  --selected-row: var(--warm-100);
+  --placeholder: var(--aubergine-100); /* emplacement d'image en attente */
+
+  /* barres de titre */
+  --strip: var(--aubergine-700);
+  --strip-text: var(--white);
+
+  /* accent */
+  --accent: var(--ubuntu-orange);
+  --on-accent: var(--aubergine-950);
+  --accent-ink: var(--ubuntu-orange-ink);
+
+  /* terminal */
+  --terminal-bg: var(--aubergine-925);
+  --terminal-fg: var(--tango-white);
+  --terminal-prompt: var(--tango-green);
+  --terminal-hash: var(--tango-yellow);
+
+  /* croquis (panneaux quadrillés, graphe, parcours, niveaux) */
+  --grid-line: var(--ink-alpha-6);
+  --grid-size: 24px;
+  --sketch-stroke: 2.2px; /* lien actif, contour de nœud */
+  --sketch-stroke-thin: 1.4px; /* lien inactif, case de niveau */
+  --sketch-pencil: 2.4px; /* entourage au crayon */
+  --sketch-dash: 4 5; /* lien inactif */
+  --sketch-dash-branch: 6 6; /* branche perso du parcours */
+  --sketch-dim-opacity: 0.45; /* liens inactifs */
+  --sketch-faded-opacity: 0.4; /* nœuds hors filtre */
+  --sketch-node-project: 11px; /* rayon */
+  --sketch-node-experience: 6px; /* rayon */
+  --sketch-node-skill: 22px; /* côté du carré */
+  --sketch-node-techno: 4px; /* rayon */
+
+  /* focus */
+  --focus-ring: var(--accent);
+
+  /* couches (z-(--z-topbar)) */
+  --z-topbar: 10;
+  --z-overlay: 50;
+
+  /* durées (duration-(--duration-fast)) */
+  --duration-fast: 120ms;
+  --duration-draw: 900ms;
+}
+
+/* ── 3. Exposition à Tailwind ───────────────────────────────────────────── */
+@theme {
+  /* On vide les échelles par défaut : pas de bg-zinc-500, pas de rounded-xl… */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --font-weight-*: initial;
+  --breakpoint-*: initial;
+
+  /* Espacement : 1 unité = 4 px (p-1, gap-3, h-7…) */
+  --spacing: 0.25rem;
+
+  /* Points de rupture */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  /* Typo : tailles + interlignage */
+  --text-micro: 0.75rem; /* 12 : kbd, axes des croquis */
+  --text-micro--line-height: 1.4;
+  --text-caption: 0.8125rem; /* 13 : méta, tags, barre d'état */
+  --text-caption--line-height: 1.5;
+  --text-ui: 0.875rem; /* 14 : barres de titre, nav, filtres, terminal */
+  --text-ui--line-height: 1.43; /* 20 px */
+  --text-body: 0.9375rem; /* 15 : texte courant */
+  --text-body--line-height: 1.5;
+  --text-lead: 1.0625rem; /* 17 : chapeau d'accueil */
+  --text-lead--line-height: 1.5;
+  --text-lead-lg: 1.125rem; /* 18 : chapeau de page projet */
+  --text-lead-lg--line-height: 1.5;
+  --text-title: 1.75rem; /* 28 : titre de panneau latéral, h1 mobile */
+  --text-title--line-height: 1.15;
+  --text-display: 2.5rem; /* 40 : h1 */
+  --text-display--line-height: 1.1;
+  --text-display-lg: 3rem; /* 48 : h1 de page projet */
+  --text-display-lg--line-height: 1.05;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --tracking-tight: -0.01em;
+  --leading-none: 1;
+
+  /* Formes : tout est carré, pas d'ombre */
+  --radius-theme: 0;
+  --aspect-capture: 21 / 9; /* illustration de projet */
+
+  /* Animation : tracé progressif des croquis (stroke-dashoffset) */
+  --ease-draw: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-draw: draw var(--duration-draw) var(--ease-draw) both;
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: var(--draw-length, 1000);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 }
 
 @theme inline {
-  --color-background: var(--background);
+  /* Couleurs */
+  --color-frame: var(--frame);
+  --color-frame-text: var(--frame-text);
+  --color-search-bg: var(--search-bg);
+  --color-search-border: var(--search-border);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-surface: var(--surface);
   --color-border: var(--border);
-  --radius-theme: var(--radius);
+  --color-selected-row: var(--selected-row);
+  --color-placeholder: var(--placeholder);
+  --color-strip: var(--strip);
+  --color-strip-text: var(--strip-text);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-fg: var(--terminal-fg);
+  --color-terminal-prompt: var(--terminal-prompt);
+  --color-terminal-hash: var(--terminal-hash);
+  --color-focus-ring: var(--focus-ring);
+
+  /* Polices */
   --font-sans: var(--font-sans-family), system-ui, sans-serif;
   --font-mono: var(--font-mono-family), ui-monospace, monospace;
+  --font-hand: var(--font-hand-family), cursive;
+
+  /* Dimensions nommées (h-titlebar, min-h-touch, gap-tile…) */
+  --spacing-tile: 4px; /* écart entre panneaux */
+  --spacing-titlebar: 1.75rem; /* 28 : barre de titre, barre d'état */
+  --spacing-topbar: 2.25rem; /* 36 : barre du haut, filtres */
+  --spacing-touch: 2.75rem; /* 44 : boutons principaux */
+  --spacing-touch-mobile: 3rem; /* 48 : boutons d'icône mobile */
+
+  /* Largeurs de colonnes / de lecture (basis-main, max-w-readable…) */
+  --container-main: 40rem; /* 640 : colonne principale */
+  --container-side: 22.5rem; /* 360 : colonne latérale */
+  --container-search: 17.5rem; /* 280 : bouton de recherche */
+  --container-readable: 47.5rem; /* 760 : longueur de ligne max */
+
+  --default-transition-duration: var(--duration-fast);
 }

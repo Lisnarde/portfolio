@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
+import { BASE_PATH } from "./src/lib/paths";
 
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  basePath: "/portfolio", // nom du dépôt GitHub (site servi sur <pseudo>.github.io/portfolio)
+  basePath: BASE_PATH, // nom du dépôt GitHub, défini dans src/lib/paths.ts
   turbopack: {
     rules: {
       "*.css": {
