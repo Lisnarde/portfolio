@@ -3,15 +3,19 @@
 ## Le projet
 Portfolio personnel pour le BUT Informatique (S5-S6). Il présente qui je suis, mes projets, et surtout **comment mes expériences (IUT, alternance, stage, perso) construisent mon identité professionnelle**.
  
-Concept : un **graphe de connaissances**. Les nœuds sont les projets, les compétences, les expériences et les technos. Les liens portent du sens (`mobilise`, `renforce`…). Quand on choisit une compétence, les projets liés s'allument et la sélection est entourée au crayon.
+Concept : un **graphe de connaissances**. Les nœuds sont les projets, les compétences, les expériences et les technos. Les liens portent du sens (`mobilise`, `renforce`…). Quand on sélectionne un nœud (projet ou compétence), il est entouré au crayon, ses voisins restent nets et le reste s'estompe.
  
-Maquettes validées (canvas Claude Design) : https://claude.ai/artifact/RCkna7mu9jubUrJRtbpHmg — section « Pages du site — style E ». C'est la référence visuelle : en cas de doute, on suit les maquettes.
+Maquettes (canvas Claude Design) : https://claude.ai/artifact/RCkna7mu9jubUrJRtbpHmg
+- page **« Maquettes actuelles »** : la référence visuelle (version v2). En cas de doute, on suit ces maquettes.
+- page **« Composants »** : les composants réutilisés d'une page à l'autre (voir plus bas).
+- page **« Tests »** : anciennes pistes et anciennes versions, **à ne pas suivre** (terminal, README d'intro, filtres, parcours façon git… tout ça a été abandonné).
  
 ## Critères d'évaluation (à garder en tête à chaque modif)
 - **Ergonomie** : affordance, orthographe, lisibilité, cohérence visuelle.
 - **Responsive** et **PageSpeed** (pagespeed.web.dev) : performance, accessibilité, SEO. Objectif : 90+ partout.
 - **Au moins 3 projets**, dont **Níðhöggr** et le **projet T3-T4**. Chaque projet a : une description courte et claire, une illustration, les techniques/connaissances/compétences mobilisées, un lien vers le dépôt (et la prod si possible). (Autres projets : Tristik, RODO, ceux de l'IUT...)
 - **Démarche réflexive** : relier chaque projet aux compétences du référentiel BUT et à mon projet pro.
+- **Se présenter** (aspirations, objectifs, personnalité) : c'est le rôle de la page d'accueil et du projet pro.
 - Hébergement **GitHub Pages**, site **mis à jour pendant l'année**.
 ## Stack
 - **Next.js (App Router) + TypeScript strict + Tailwind CSS**
@@ -21,7 +25,7 @@ Maquettes validées (canvas Claude Design) : https://claude.ai/artifact/RCkna7mu
 - Déploiement : GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`)
   - push sur `main` / PR : lint + build uniquement (pas de mise en ligne)
   - mise en ligne : tag `v*` (`git tag v1.2 && git push --tags`) ou lancement manuel depuis l'onglet Actions
-  - dépôt `portfolio` → `basePath: "/portfolio"`. Les chemins vers `public/` écrits à la main (ex. `<img src>`) doivent tenir compte du `basePath`.
+  - dépôt `portfolio` → `basePath: "/portfolio"` **en prod uniquement** (en dev, le site reste sur `localhost:3000/`), défini dans `src/lib/paths.ts`. Les chemins vers `public/` écrits à la main (ex. `<img src>`) passent par `withBasePath()`.
 ### Contraintes GitHub Pages
 - `images: { unoptimized: true }` (pas d'optimisation d'image côté serveur)
 - `basePath` si le dépôt ne s'appelle pas `<pseudo>.github.io`
@@ -31,11 +35,11 @@ Maquettes validées (canvas Claude Design) : https://claude.ai/artifact/RCkna7mu
 - Routes dynamiques via `generateStaticParams`
 ## Thème (centralisé)
 Tout le style visuel (couleurs, polices, rayons…) se règle à **un seul endroit**, pour pouvoir changer l'identité du site rapidement.
-- `src/theme/theme.css` : variables CSS (clair + sombre) exposées à Tailwind via `@theme inline` → classes `bg-background`, `text-foreground`, `text-muted`, `text-accent`, `bg-surface`, `border-border`, `rounded-theme`, `font-sans`, `font-mono`.
+- `src/theme/theme.css` : variables CSS exposées à Tailwind via `@theme inline` → classes `bg-frame`, `bg-surface`, `text-foreground`, `text-muted`, `text-accent-ink`, `border-border`, `rounded-theme`, `font-sans`, `font-mono`… (liste complète dans `docs/design-system.md`). Pas de mode sombre : le cadre est déjà sombre, les panneaux restent clairs.
 - `src/theme/fonts.ts` : polices chargées via `next/font` (actuellement **Ubuntu** / **Ubuntu Mono**, + **Kalam** pour les annotations manuscrites).
 - Les composants n'utilisent **jamais** de couleur ou de police en dur (`#hex`, `bg-zinc-500`, `font-family`…) : uniquement les tokens du thème. Besoin d'une nouvelle couleur → on l'ajoute dans `theme.css`.
 - Le style du graphe Cytoscape lit aussi ces variables (via `getComputedStyle`), pas de couleurs dupliquées.
-- Chaque couleur ajoutée doit respecter le contraste WCAG AA, en clair comme en sombre.
+- Chaque couleur ajoutée doit respecter le contraste WCAG AA sur le fond où elle est posée.
  
 ### Design system (à respecter pour tout ce qui touche au visuel)
 Le design est **décomposé en tokens et en composants réutilisables**, jamais écrit en dur au cas par cas.
@@ -52,16 +56,26 @@ Le design est **décomposé en tokens et en composants réutilisables**, jamais 
 Le site ressemble à un **gestionnaire de fenêtres en mosaïque** (type i3), aux couleurs d'Ubuntu. Le but : un style personnel, qui ne fait pas « site généré par IA » (pas de dégradés, pas de cartes arrondies avec ombre, pas de pastilles en pilule).
  
 ### Principes
-- **Carré partout** : `rounded-theme` = `0`. Aucun arrondi.
+- **Carré partout** : `rounded-theme` = `0`. Aucun arrondi (seules exceptions : les ronds qui *représentent* un projet ou une expérience, et le cercle de sélection).
 - **Cadre + panneaux** : un fond sombre (le « cadre ») et des panneaux clairs posés en mosaïque, séparés par un écart fin (4 px). Pas d'ombres.
-- **Chaque panneau a une barre de titre** en police mono, qui ressemble à un nom de fichier : `~/README.md`, `graphe.svg — compétence : collaborer`, `post-mortem.md`, `terminal`…
+- **Pages légères** : peu de panneaux par page, pas de panneau « décoratif ». Pas de terminal, pas de README d'intro.
+- **Chaque panneau a une barre de titre** courte en police mono : `accueil`, `graphe.svg — TrisTik`, `détail — projet`, `projets/tristik`, `en bref`, `parcours`…
   - barre normale : fond `strip`, texte blanc ;
   - barre du panneau « actif » (le contenu principal de la page) : fond `accent`, texte `on-accent`, en gras.
 - **Contraste volontaire** : l'interface est rigide et carrée, le graphe est dessiné à la main (voir plus bas). C'est ce mélange qui donne le caractère du site.
-- Les intertitres dans les panneaux s'écrivent comme du Markdown, en mono et couleur `accent-ink` : `## lien avec collaborer`.
+- **Lisibilité du texte** : corps 16 px, interligne 1,6, lignes de texte limitées à ~600 px dans un panneau de détail et ~760 px dans une page (jamais toute la largeur d'un grand écran).
+- Petits libellés de section en mono `muted` (ex. `compétences mobilisées · 2`) ; dans les listes, les sections s'écrivent comme du Markdown, en mono `accent-ink` : `## compétences BUT · 6`.
+- Infos d'un élément sous forme de lignes **clé / valeur** (`<dl>` : clé en mono `muted`, valeur en texte normal).
 - Les tags de techno : texte mono minuscule dans un cadre fin (`react`, `typescript`…).
 - Boutons : principal = fond `accent` + texte `on-accent` en gras ; secondaire = contour 1 px `foreground`. Hauteur mini 44 px.
-- Filtres (compétences, contexte) : boutons carrés à contour `border` ; l'actif est plein `accent` avec `aria-pressed="true"`.
+- Pas de filtres (ni sur le graphe, ni sur la liste des projets) : on clique directement sur ce qu'on veut voir.
+ 
+### Formes = types d'éléments (partout sur le site)
+La même forme désigne toujours le même type, dans le graphe, les listes, les détails, les cartes et le parcours :
+- **projet** = rond contenant sa **photo** (vignette ronde, contour `foreground`). Sans photo : ses **initiales** en mono gras sur fond `node-fill`.
+- **compétence** = **carré** à contour `foreground` (rempli quand elle est sélectionnée).
+- **expérience** = **petit rond** (plein si en cours).
+- **sélection** = cercle irrégulier au crayon, couleur `accent`.
  
 ### Palette retenue : Ubuntu
 Valeurs pour les tokens primitifs (les noms sémantiques sont à caler sur ceux de `theme.css`) :
@@ -79,53 +93,79 @@ Valeurs pour les tokens primitifs (les noms sémantiques sont à caler sur ceux 
 | `on-accent` | `#2C001E` | texte posé sur l'accent |
 | `accent-ink` | `#B03D0E` | texte orange sur fond clair (l'accent pur ne passe pas AA en petit texte) |
 | `border` | `#CDBFC7` | contours, séparateurs |
-| `selected-row` | `#F1E1D8` | ligne sélectionnée dans un tableau |
-| `terminal-bg` / `terminal-fg` / `terminal-prompt` | `#300A24` / `#EEEEEC` / `#8AE234` | panneau terminal |
+| `selected-row` | `#F1E1D8` | élément sélectionné dans une liste |
+| `placeholder` / `node-fill` | `#EAE2E6` | fond des photos et captures absentes / intérieur des ronds de projet |
+| `faded` | `#806575` | texte d'un élément hors de la sélection (4,7:1 sur `surface`) |
 | `grid-line` | `rgba(0,0,0,0.055)` | quadrillage léger (24 px) des panneaux de croquis |
  
 D'autres palettes ont été testées (Mint, Breeze, Gruvbox, Nord, Ambre, Alsace) : le système de tokens doit permettre d'en changer en ne modifiant que `theme.css`. Option possible plus tard : laisser le visiteur choisir sa palette.
  
 ### Polices
 - **Ubuntu** : texte courant et titres.
-- **Ubuntu Mono** : barres de titre, navigation, tags, dates, terminal, étiquettes du graphe.
-- **Kalam** : uniquement pour les petites annotations manuscrites dans les croquis (« 4 projets ! », « en cours ! »). Jamais pour du texte important.
+- **Ubuntu Mono** : barres de titre, navigation, tags, dates, libellés, étiquettes du graphe, initiales des projets.
+- **Kalam** : uniquement pour les petites annotations manuscrites dans les croquis. Jamais pour du texte important.
  
 ### Le graphe en « croquis »
 - Fond du panneau : `surface` + quadrillage léger (`grid-line`, 24 px).
-- **Formes** : projet = rond (contour `foreground`, rempli `surface`) ; compétence = carré (même style) ; expérience = petit rond. L'élément sélectionné est rempli en `foreground`.
-- **Liens actifs** : trait `foreground` ~2 px, légèrement courbé comme à main levée. **Liens inactifs** : pointillés gris, opacité réduite.
-- **Sélection** : la compétence choisie et le projet sélectionné sont **entourés au crayon** (cercle irrégulier, mal fermé, couleur `accent`).
-- Les nœuds non concernés par le filtre passent à ~40 % d'opacité.
-- Légende : projet (rond), compétence (carré), sélection (ellipse accent).
+- **Nœuds** : voir « Formes = types d'éléments ». Projet sélectionné : contour plus épais ; compétence sélectionnée : carré rempli.
+- **Liens actifs** (ceux du nœud sélectionné) : trait `foreground` ~2 px, légèrement courbé comme à main levée. **Autres liens** : pointillés gris, opacité réduite.
+- **Sélection** : **un seul nœud à la fois** (projet ou compétence) est **entouré au crayon**. Pas de filtre : on clique directement sur un nœud.
+- Les nœuds qui ne sont pas voisins de la sélection passent à ~40 % d'opacité.
+- Le graphe se déplace (glisser) et se zoome (molette, pincement, boutons `+` / `−` / `recentrer` en bas à droite du panneau).
+- Barre d'outils au-dessus du graphe : bascule `graphe` / `liste`, une phrase d'aide (« Clique sur un projet ou une compétence. »), légende (projet, compétence, expérience, sélection).
 - Animation : le tracé du cercle et des liens se dessine progressivement (`stroke-dashoffset`), désactivée si `prefers-reduced-motion`.
  
 ### Gabarit commun des pages
-- **Barre du haut** (`frame`) : à gauche, les sections comme des espaces de travail numérotés : `1 graphe`, `2 projets`, `3 parcours`, `4 projet-pro` (l'actif en `accent`). À droite : bouton de recherche `> chercher projet, techno… ctrl+k` et `bastien@portfolio`.
-- **Barre d'état en bas** (`frame`, mono) : contexte de la page (ex. `collaborer ▸ 4 projets`), une aide clavier, et `maj. <mois année>` à droite.
-- Mise en page : une colonne principale large (`flex: 999 1 640px`) + une colonne latérale (`flex: 1 1 360px`) qui passe dessous sur mobile.
-- Un **panneau terminal** dans la colonne latérale sur la plupart des pages, avec de vraies commandes en rapport avec la page (`whoami`, `ls projets/`, `grep -l collaborer projets/*`, `git log --oneline`…).
+- **Barre du haut** (`frame`) : à gauche, les sections comme des espaces de travail numérotés : `1 accueil`, `2 graphe`, `3 projets`, `4 parcours`, `5 projet-pro` (l'actif en `accent`, `aria-current="page"`). À droite : bouton de recherche `> chercher projet, techno… ctrl+k` et `bastien@portfolio` (lien vers l'accueil).
+- **Barre d'état en bas** (`frame`, mono) : contexte de la page (ex. `TrisTik ▸ 3 liens`), une aide clavier, et `maj. <mois année>` à droite.
+- Mise en page : une colonne principale large (`flex: 999 1 640px`) + une colonne latérale de détail (`flex: 1 1 440px`) qui passe dessous sur mobile. Quand le contenu principal est une liste, il se fait plus étroit pour laisser la place au détail. Sur grand écran, un **séparateur déplaçable** entre les deux colonnes permet de choisir la largeur du détail (souris, flèches du clavier, double-clic pour revenir à la taille par défaut) ; changer de vue (graphe / liste) remet la taille par défaut.
+- **Pas de défilement de la page sur grand écran** : comme un gestionnaire de fenêtres, tout tient dans la hauteur de l'écran ; si un panneau déborde, il défile à l'intérieur de sa colonne. Sur mobile, les panneaux s'empilent et la page défile.
+- Pas de panneau terminal (abandonné : en trop, pas original).
  
-### Contenu de chaque page (d'après les maquettes)
-- **`/` (1 graphe)** : panneau `~/README.md` avec le titre **« Salut, moi c'est Bastien. »** et une phrase factuelle (BUT info, alternance chez Helfrich, « clique sur une compétence… ») ; panneau actif `graphe.svg` avec bascule `graphe` / `liste`, filtres des 6 compétences, légende, graphe croquis ; colonne latérale : `projets/<slug>/README.md` du projet sélectionné (type · contexte · date, titre, description, tags, `## lien avec <compétence>`, `## aussi relié à`, boutons « voir le projet » / « code source ») + terminal.
-- **`/projets` (2 projets — vue liste)** : vrai `<table>` des projets (nom, contexte, date, compétences BUT, stack), filtres par contexte (tous / IUT / alternance / stage / perso) et `<select>` de compétence, ligne sélectionnée surlignée ; colonne latérale : aperçu du projet + mini-graphe de son voisinage. C'est aussi la **vue liste accessible** du graphe.
-- **`/projets/[slug]`** : `README.md` actif (fil d'Ariane, contexte, titre, description, équipe / cours / rôle, boutons « jouer en ligne » et « dépôt ») ; `capture.png` (illustration en 21/9) ; `post-mortem.md` en 3 blocs : **ce qui a marché / ce qui a coincé / ce que j'en garde** ; colonne latérale : `croquis.svg — voisinage`, `compétences.md` (une phrase de justification par compétence BUT), `construit.md`, terminal (`git clone`, `npm run dev`) ; navigation projet précédent / suivant.
-- **`/parcours` (3 parcours)** : le parcours dessiné comme un **`git log --graph`** en croquis : `main` = les études (entrée en BUT, projets IUT), une branche `stage` qui revient sur `main` (ICube), une branche `alternance` en cours (Helfrich, depuis oct. 2026), une branche `perso` en pointillés (homelab). Étiquettes alignées à droite (titre + date · branche). L'étape sélectionnée est entourée ; son détail s'affiche à droite (`commit <hash> — <nom>`) + terminal `git log --oneline`. La même chronologie existe en texte pour l'accessibilité.
-- **`/projet-pro` (4 projet-pro)** : `projet-pro.md` (où j'en suis / ce que je veux faire ensuite / ce qui m'a fait avancer) ; croquis de mon niveau par compétence BUT (3 niveaux, cases hachurées en `accent`) ; `TODO.md` avec cases à cocher (objectifs, « trouver une alternance » déjà coché) ; terminal `cat objectif.txt`.
-- **Mobile** : les espaces de travail deviennent des onglets qui défilent horizontalement, la vue **liste** est affichée par défaut, les filtres défilent horizontalement, les panneaux s'empilent.
+### Contenu de chaque page (d'après les maquettes « actuelles »)
+- **`/` (1 accueil)** : un grand panneau `accueil` avec le `h1` « Salut, moi c'est Bastien. », 2 lignes de présentation (BUT info à l'IUT Robert Schuman, alternance chez Helfrich), un bloc « en ce moment » (petits ronds d'expérience), boutons « explorer le graphe » et « télécharger mon CV », et un emplacement pour ma **photo**. En dessous, **4 tuiles** cliquables vers les autres rubriques (graphe, projets, parcours, projet-pro), chacune avec un mini-croquis sur quadrillage et une phrase.
+- **`/graphe` (2 graphe)** : panneau actif `graphe.svg — <sélection>` (barre d'outils, graphe croquis, boutons de zoom) ; colonne latérale `détail — projet` ou `détail — compétence` :
+  - pour un **projet** : composants *En-tête de projet* (variante panneau) + *Infos projet* + *Compétences mobilisées*, puis boutons « voir le projet » / « jouer en ligne » ;
+  - pour une **compétence** : carré + `compétence BUT`, son nom, son libellé du référentiel, puis « travaillée dans N projets » : liste des projets (photo, nom, contexte) avec la phrase qui explique le lien.
+- **`/graphe` en vue liste** (bascule `liste`) : panneau `graphe — vue liste` avec trois sections bien distinctes :
+  - `## compétences BUT · 6` : **grille de tuiles carrées** (2 colonnes), chaque tuile = carré + nom + une rangée de petits carrés (un par projet lié) + « N projets » ; la tuile sélectionnée a un contour `accent` et le fond `selected-row` ;
+  - `## projets · 6` : **lignes** avec photo ronde, nom en gras, contexte · date à droite ;
+  - `## expériences · 3` : lignes plus discrètes avec petit rond.
+  C'est la **vue liste accessible** du graphe. Le détail s'affiche à droite comme en vue graphe.
+- **`/projets` (3 projets)** : panneau `projets — 6`, titre « Projets » + une phrase (Níðhöggr et T3-T4 sont les projets imposés par l'IUT), puis une **galerie de cartes** (3 colonnes) : composant *Carte projet*.
+- **`/projets/[slug]`** : panneau actif `projets/<slug>` : fil d'Ariane, composant *En-tête de projet* (variante page), boutons « jouer en ligne » / « dépôt », capture en 21/9, « Ce que j'ai construit » (liste), « Retour d'expérience » en 3 lignes clé / texte : **ça a marché / ça a coincé / j'en garde**. Colonne latérale : panneau `en bref` (*Infos projet* + *Compétences mobilisées*, les mêmes que dans le détail du graphe) et panneau `dans le graphe` (mini-croquis du voisinage + lien « ouvrir dans le graphe »). En bas : projet précédent / suivant (avec photo).
+- **`/parcours` (4 parcours)** : **frise verticale classique**, du plus récent au plus ancien. **Aucune référence à git.** À gauche : date (mono, gras) et type (`alternance`, `stage`, `formation`, `perso`, + « · en cours »). Au centre : une ligne verticale avec un petit rond par étape (plein si en cours). À droite : titre, lieu, une phrase, tags, et les projets liés (photo + nom, cliquables). Pas de colonne de détail : tout est visible dans la frise.
+- **`/projet-pro` (5 projet-pro)** : panneau `projet-pro` (`h1` « Mon projet pro », sections *Où j'en suis* / *Ce que je veux faire ensuite* / *Ce qui m'a fait avancer*) ; panneau croquis `mes compétences — où j'en suis` (3 niveaux par compétence BUT, cases hachurées en `accent`) ; colonne latérale `à faire` (cases à cocher, « trouver une alternance » déjà coché).
+- **Mobile** : les espaces de travail deviennent des onglets qui défilent horizontalement ; sur `/graphe`, la vue **liste** est affichée par défaut ; toucher un élément ouvre son détail ; les panneaux s'empilent.
+ 
+### Composants réutilisés (page « Composants » des maquettes)
+Génériques dans `components/ui/`, propres aux projets dans `components/projets/`, chacun avec ses variantes en props (détail dans `docs/design-system.md`) :
+- **`Sigle`** (`ui/`) : rond du projet avec sa miniature (`src`), ou ses initiales à défaut ; tailles `sm` (liste), `md` (carte), `lg` (en-tête du détail), `xl` (en-tête de page), `faded`. Dans `projets/`, passer par **`ProjectSigle`** (prend le projet, ajoute le `basePath`). Utilisé partout où un projet apparaît, et dans les nœuds du graphe.
+- **`NodeIcon`** (`ui/`) : forme d'un type d'élément (carré compétence, petit rond expérience, rond projet, ellipse sélection), plein ou vide.
+- **`ProjectHeader`** (`projets/`) : sigle + type · contexte · date + titre + résumé. Variantes `panel` (détail du graphe) et `page` (page projet, plus grand).
+- **`ProjectInfos`** (`projets/`, sur `InfoList` de `ui/`) : la liste clé / valeur (contexte, réalisé à, rôle, stack).
+- **`CompetencesMobilisees`** (`projets/`) : libellé `compétences mobilisées · N` + un bloc par compétence (carré + nom en mono gras + phrase de justification), séparés par des filets.
+- **`ProjectCard`** (`projets/`) : carte de la galerie (capture 16/9, sigle + nom + tag « imposé », contexte · date, résumé, compétences avec leur carré).
+- **`ProjectDetail`** / **`CompetenceDetail`** (`projets/`) : panneaux `détail — projet` / `détail — compétence` du graphe.
+- **`SkillTile`**, **`SelectableRow`** / **`ListRow`** (`ui/`) : tuiles et lignes de la vue liste.
+- **`Pane`** (barre de titre intégrée, variante `active`), **`Button`** / **`ButtonLink`** (`primary` / `secondary`), **`Tag`**, **`StatusBar`**, **`ToggleGroup`** (graphe / liste), **`Legend`**.
+- Accueil (`components/accueil/`) : **`WorkspaceCard`** (tuile vers une rubrique) et **`Vignette`** (son mini-croquis).
+Règle : si deux pages affichent la même info (ex. détail d'un projet dans le graphe et sur sa page), elles utilisent **le même composant**.
  
 ### Ton des textes
 - Première personne, simple et factuel. **Pas de slogan** (le « Apprendre, c'est créer des connexions » a été rejeté : ça ne sonne pas comme moi).
-- Les textes réflexifs (phrases sur les liens, post-mortems, projet pro) sont écrits par moi. Ne pas en inventer : laisser des emplacements `[À compléter]` si l'info manque.
-- Ne pas inventer de dates ni d'associations projet ↔ compétence : ce sont des données à confirmer dans `src/data/`.
+- Les textes réflexifs (phrases sur les liens, retours d'expérience, projet pro) sont écrits par moi. Ne pas en inventer : laisser des emplacements `[À compléter]` si l'info manque.
+- Ne pas inventer de dates ni d'associations projet ↔ compétence : ce sont des données à confirmer dans `src/data/`. Les associations visibles dans les maquettes sont des exemples.
  
 ## Arborescence des pages
-- `/` : présentation courte, graphe interactif, bouton **« Vue liste »** toujours visible
-- `/projets` : vue liste de tous les projets (tableau filtrable)
+- `/` : accueil (présentation, photo, accès aux rubriques)
+- `/graphe` : graphe interactif + bascule **vue liste** toujours visible
+- `/projets` : galerie de tous les projets
 - `/projets/[slug]` : page d'un projet (description, illustration, stack, compétences, liens, retour d'expérience)
-- `/parcours` : expériences dans l'ordre chronologique (IUT, alternance Helfrich, stage ICube, perso)
+- `/parcours` : frise chronologique (formation, stage, alternance, perso)
 - `/projet-pro` : partie réflexive, identité professionnelle, perspectives
 ## Source de données unique
-Toutes les vues (graphe, liste, pages projet) lisent **les mêmes fichiers** dans `src/data/`. On n'écrit jamais une info en dur dans un composant.
+Toutes les vues (graphe, liste, galerie, pages projet, parcours) lisent **les mêmes fichiers** dans `src/data/`. On n'écrit jamais une info en dur dans un composant.
  
 ```ts
 // src/data/types.ts
@@ -142,22 +182,23 @@ export interface GraphEdge {
   from: string;
   to: string;
   relation: "mobilise" | "renforce" | "utilise" | "realiseDans";
-  note?: string;     // phrase réflexive affichée au survol du lien
+  note?: string;     // phrase réflexive (affichée dans le détail)
 }
 ```
  
-Les infos détaillées des projets (description, images, liens, retour d'expérience) vivent dans `src/data/projets.ts`, indexées par `slug`. Champs attendus par les maquettes : contexte (IUT / alternance / stage / perso), date, équipe, rôle, stack, liens (dépôt, prod), ce que j'ai construit, post-mortem (`marche`, `coince`, `garde`), justification par compétence.
- 
-Le parcours (`/parcours`) a besoin de son propre fichier (`src/data/parcours.ts`) : étapes avec date, titre, branche (`main` | `stage` | `alternance` | `perso`), statut (terminé / en cours) et lien éventuel vers un projet.
+- `src/data/projets.ts`, indexé par `slug`. Champs attendus par les maquettes : nom, **photo** (vignette ronde, facultative) et **initiales** (repli), capture, description courte, contexte (IUT / alternance / stage / perso), date, équipe, rôle, stack, **imposé** (booléen : Níðhöggr, T3-T4), liens (dépôt, prod), ce que j'ai construit, retour d'expérience (`marche`, `coince`, `garde`), justification par compétence.
+- `src/data/competences.ts` : les 6 compétences avec leur libellé du référentiel (ex. Collaborer — « Travailler dans une équipe informatique » ; libellés à vérifier dans le référentiel officiel).
+- `src/data/parcours.ts` : étapes avec date de début / fin, type (`formation` | `stage` | `alternance` | `perso`), en cours (booléen), titre, lieu, description, tags, projets liés (slugs).
  
 Compétences du référentiel BUT : **Réaliser, Optimiser, Administrer, Gérer, Conduire, Collaborer**.
  
 ## Accessibilité (non négociable)
-- Le graphe est un bonus visuel : **tout son contenu existe aussi en vue liste**, en HTML sémantique, navigable au clavier et lisible par un lecteur d'écran. Idem pour le croquis du parcours et celui des niveaux de compétences.
+- Le graphe est un bonus visuel : **tout son contenu existe aussi en vue liste**, en HTML sémantique, navigable au clavier et lisible par un lecteur d'écran. Idem pour le croquis des niveaux de compétences. Le parcours est directement en HTML (`<ol>`).
+- Les photos de projet ont un `alt` (ou `alt=""` + nom du projet juste à côté si elles sont décoratives) ; les initiales de repli sont `aria-hidden`.
 - Respecter `prefers-reduced-motion` : pas d'animation en chaîne si l'utilisateur l'a désactivée.
 - Contrastes WCAG AA, `alt` sur toutes les images, focus visible, un seul `h1` par page.
-- Les barres de titre des panneaux sont des `h2` ; les boutons de filtre utilisent `aria-pressed` ; la navigation du haut utilise `aria-current="page"`.
-- Palette de commandes `Ctrl+K` pour filtrer (projets, compétences, technos), utilisable entièrement au clavier.
+- Les barres de titre des panneaux sont des `h2` ; la bascule graphe / liste et la navigation du haut utilisent `aria-current="page"` ; l'élément sélectionné dans une liste a `aria-current="true"`.
+- Palette de commandes `Ctrl+K` pour chercher (projets, compétences, technos), utilisable entièrement au clavier.
 ## SEO
 - `metadata` / `generateMetadata` renseignés sur chaque page (title, description, Open Graph)
 - `sitemap.ts` et `robots.ts` générés au build
@@ -167,10 +208,12 @@ Compétences du référentiel BUT : **Réaliser, Optimiser, Administrer, Gérer,
 src/
   app/                 # routes (App Router)
   components/
-    graph/             # tout ce qui touche à Cytoscape (client only)
-    ui/                # composants génériques (Pane, PaneTitle, Button, FilterButton, Tag, Terminal, StatusBar…)
+    accueil/           # tuiles et mini-croquis de la page d'accueil
+    graph/             # tout ce qui touche à Cytoscape (client only) + GraphExplorer (page /graphe)
+    projets/           # composants propres aux projets (ProjectHeader, ProjectInfos, ProjectCard, panneaux de détail…)
+    ui/                # composants génériques (Pane, Button, Tag, Sigle, NodeIcon, StatusBar…)
   data/                # types + contenu (source unique)
-  lib/                 # fonctions utilitaires (construction du graphe, filtres…)
+  lib/                 # fonctions utilitaires (construction du graphe, voisins d'un nœud…)
   theme/               # thème : couleurs, polices, tokens (seul endroit pour le style global)
 ```
  
@@ -188,4 +231,6 @@ npm run build   # build + export statique dans out/
 npm run lint
 ```
 Avant de considérer une tâche finie : `npm run build` doit passer sans erreur.
+ 
+À la fin de chaque ajout ou modification, **proposer un titre de commit** (en français, court, dans le style des commits existants : « Ajout du … »), en dernière ligne de la réponse.
  

@@ -20,20 +20,17 @@
   --ubuntu-orange: #e95420;
   --ubuntu-orange-ink: #b03d0e; /* orange assombri : AA sur fond clair et sur la ligne sélectionnée */
   --aubergine-950: #2c001e;
-  --aubergine-925: #300a24; /* terminal Ubuntu */
   --aubergine-900: #3d0f2e;
   --aubergine-800: #4e2a3f;
   --aubergine-700: #5e2750;
   --aubergine-600: #6b3a5c;
+  --aubergine-500: #806575;
   --aubergine-300: #cdbfc7;
   --aubergine-200: #e7d8e2;
   --aubergine-100: #eae2e6;
   --warm-50: #f7f4f2;
   --warm-100: #f1e1d8;
   --white: #ffffff;
-  --tango-white: #eeeeec;
-  --tango-green: #8ae234;
-  --tango-yellow: #fce94f;
   --ink-alpha-6: rgba(0, 0, 0, 0.055);
 }
 
@@ -52,6 +49,9 @@
   --border: var(--aubergine-300);
   --selected-row: var(--warm-100);
   --placeholder: var(--aubergine-100); /* emplacement d'image en attente */
+  --faded: var(--aubergine-500); /* texte hors de la sélection (4,7:1 sur surface) */
+  --node-fill: var(--aubergine-100); /* intérieur des ronds de projet (sigle) */
+  --sigle-logo-inset: 8%; /* marge d'un logo affiché en entier dans un rond de projet */
 
   /* barres de titre */
   --strip: var(--aubergine-700);
@@ -62,29 +62,41 @@
   --on-accent: var(--aubergine-950);
   --accent-ink: var(--ubuntu-orange-ink);
 
-  /* terminal */
-  --terminal-bg: var(--aubergine-925);
-  --terminal-fg: var(--tango-white);
-  --terminal-prompt: var(--tango-green);
-  --terminal-hash: var(--tango-yellow);
 
   /* croquis (panneaux quadrillés, graphe, parcours, niveaux) */
   --grid-line: var(--ink-alpha-6);
   --grid-size: 24px;
   --sketch-stroke: 2.2px; /* lien actif, contour de nœud */
+  --sketch-stroke-bold: 3.6px; /* contour du projet sélectionné */
   --sketch-stroke-thin: 1.4px; /* lien inactif, case de niveau */
   --sketch-pencil: 2.4px; /* entourage au crayon */
   --sketch-dash: 4 5; /* lien inactif */
   --sketch-dash-branch: 6 6; /* branche perso du parcours */
   --sketch-dim-opacity: 0.45; /* liens inactifs */
   --sketch-faded-opacity: 0.4; /* nœuds hors filtre */
-  --sketch-node-project: 11px; /* rayon */
+  --sketch-ghost-opacity: 0.14; /* liens sans rapport avec la sélection */
+  --sketch-node-project: 18px; /* rayon (le sigle tient dedans) */
   --sketch-node-experience: 6px; /* rayon */
   --sketch-node-skill: 22px; /* côté du carré */
   --sketch-node-techno: 4px; /* rayon */
+  --sketch-label-gap: 19px; /* entre un nœud et son étiquette */
+  --sketch-label-halo: 4px; /* contour couleur du fond autour des étiquettes */
+  --sketch-loop-project: 32px; /* rayon de l'entourage d'un projet */
+  --sketch-loop-pad: 10px; /* marge entre une compétence (et son étiquette) et son entourage */
+  --sketch-char-width: 7px; /* chasse d'un caractère d'étiquette (Ubuntu Mono 14 px) */
+  --sketch-node-spacing: 130px; /* distance mini entre deux nœuds */
+  --sketch-curve: 0.12; /* courbure des liens, en part de leur longueur */
 
   /* focus */
   --focus-ring: var(--accent);
+
+  /* largeur à partir de laquelle on passe en mise en page bureau (lue en JS) */
+  --layout-desktop: --theme(--breakpoint-md);
+
+  /* séparateur déplaçable entre les colonnes (lu en JS) */
+  --split-side-min: 320px; /* largeur mini de la colonne de détail */
+  --split-main-min: 360px; /* largeur mini de la colonne principale */
+  --split-step: 24px; /* pas au clavier (flèches) */
 
   /* couches (z-(--z-topbar)) */
   --z-topbar: 10;
@@ -123,7 +135,7 @@
   --text-micro--line-height: 1.4;
   --text-caption: 0.8125rem; /* 13 : méta, tags, barre d'état */
   --text-caption--line-height: 1.5;
-  --text-ui: 0.875rem; /* 14 : barres de titre, nav, filtres, terminal */
+  --text-ui: 0.875rem; /* 14 : barres de titre, nav, filtres */
   --text-ui--line-height: 1.43; /* 20 px */
   --text-body: 0.9375rem; /* 15 : texte courant */
   --text-body--line-height: 1.5;
@@ -131,12 +143,16 @@
   --text-lead--line-height: 1.5;
   --text-lead-lg: 1.125rem; /* 18 : chapeau de page projet */
   --text-lead-lg--line-height: 1.5;
+  --text-intro: 1.3125rem; /* 21 : chapeau de l'accueil */
+  --text-intro--line-height: 1.55;
   --text-title: 1.75rem; /* 28 : titre de panneau latéral, h1 mobile */
   --text-title--line-height: 1.15;
   --text-display: 2.5rem; /* 40 : h1 */
   --text-display--line-height: 1.1;
   --text-display-lg: 3rem; /* 48 : h1 de page projet */
   --text-display-lg--line-height: 1.05;
+  --text-hero: 4.25rem; /* 68 : h1 de l'accueil */
+  --text-hero--line-height: 1.05;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -147,6 +163,9 @@
   /* Formes : tout est carré, pas d'ombre */
   --radius-theme: 0;
   --aspect-capture: 21 / 9; /* illustration de projet */
+  --aspect-card: 16 / 9; /* capture d'une carte projet */
+  --aspect-photo: 13 / 15; /* photo de l'accueil */
+  --aspect-graph: 43 / 28; /* graphe de l'accueil (viewBox 860 × 560) */
 
   /* Animation : tracé progressif des croquis (stroke-dashoffset) */
   --ease-draw: cubic-bezier(0.4, 0, 0.2, 1);
@@ -154,7 +173,7 @@
 
   @keyframes draw {
     from {
-      stroke-dashoffset: var(--draw-length, 1000);
+      stroke-dashoffset: 1; /* avec pathLength="1" */
     }
     to {
       stroke-dashoffset: 0;
@@ -174,15 +193,13 @@
   --color-border: var(--border);
   --color-selected-row: var(--selected-row);
   --color-placeholder: var(--placeholder);
+  --color-faded: var(--faded);
+  --color-node-fill: var(--node-fill);
   --color-strip: var(--strip);
   --color-strip-text: var(--strip-text);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-ink: var(--accent-ink);
-  --color-terminal-bg: var(--terminal-bg);
-  --color-terminal-fg: var(--terminal-fg);
-  --color-terminal-prompt: var(--terminal-prompt);
-  --color-terminal-hash: var(--terminal-hash);
   --color-focus-ring: var(--focus-ring);
 
   /* Polices */
@@ -196,11 +213,14 @@
   --spacing-topbar: 2.25rem; /* 36 : barre du haut, filtres */
   --spacing-touch: 2.75rem; /* 44 : boutons principaux */
   --spacing-touch-mobile: 3rem; /* 48 : boutons d'icône mobile */
+  --spacing-vignette: 8.75rem; /* 140 : croquis des cartes de l'accueil */
 
   /* Largeurs de colonnes / de lecture (basis-main, max-w-readable…) */
   --container-main: 40rem; /* 640 : colonne principale */
-  --container-side: 22.5rem; /* 360 : colonne latérale */
+  --container-side: 27.5rem; /* 440 : colonne latérale (détail) */
+  --container-compact: 30rem; /* 480 : colonne principale réduite (vue liste) */
   --container-search: 17.5rem; /* 280 : bouton de recherche */
+  --container-photo: 17.5rem; /* 280 : photo de l'accueil */
   --container-readable: 47.5rem; /* 760 : longueur de ligne max */
 
   --default-transition-duration: var(--duration-fast);

@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { CompetencesMobilisees } from "@/components/projets/CompetencesMobilisees";
+import { ProjectCard } from "@/components/projets/ProjectCard";
+import { ProjectHeader } from "@/components/projets/ProjectHeader";
+import { ProjectInfos } from "@/components/projets/ProjectInfos";
 import {
   BulletList,
   ButtonLink,
@@ -11,8 +15,8 @@ import {
   Heading,
   Lead,
   Legend,
-  MdSection,
   MonoLink,
+  NodeIcon,
   Note,
   NoteGrid,
   Pager,
@@ -20,16 +24,17 @@ import {
   PaneBody,
   PaneToolbar,
   RowHeader,
+  Sigle,
   StatusBar,
   Table,
   TableHead,
   TableRow,
-  TagList,
-  Terminal,
+  Tag,
   TileLayout,
   ToggleGroup,
   Breadcrumb,
 } from "@/components/ui";
+import { getProjet } from "@/data/projets";
 
 export const metadata: Metadata = {
   title: "Design system — Portfolio Bastien",
@@ -48,18 +53,19 @@ const swatches = [
   { token: "border", className: "bg-border" },
   { token: "selected-row", className: "bg-selected-row" },
   { token: "placeholder", className: "bg-placeholder" },
+  { token: "faded", className: "bg-faded" },
+  { token: "node-fill", className: "bg-node-fill" },
   { token: "strip", className: "bg-strip" },
   { token: "accent", className: "bg-accent" },
   { token: "accent-ink", className: "bg-accent-ink" },
-  { token: "terminal-bg", className: "bg-terminal-bg" },
-  { token: "terminal-prompt", className: "bg-terminal-prompt" },
-  { token: "terminal-hash", className: "bg-terminal-hash" },
 ];
 
 const typeScale = [
+  { token: "hero · 68", className: "text-hero font-bold" },
   { token: "display-lg · 48", className: "text-display-lg font-bold" },
   { token: "display · 40", className: "text-display font-bold" },
   { token: "title · 28", className: "text-title font-bold" },
+  { token: "intro · 21", className: "text-intro" },
   { token: "lead-lg · 18", className: "text-lead-lg" },
   { token: "lead · 17", className: "text-lead" },
   { token: "body · 15", className: "text-body" },
@@ -68,9 +74,12 @@ const typeScale = [
   { token: "micro · 12 (mono)", className: "text-micro font-mono" },
 ];
 
-const competences = ["toutes", "réaliser", "optimiser", "administrer", "gérer", "conduire", "collaborer"];
+const contextes = ["tous", "IUT", "alternance", "stage", "perso"];
 
 export default function DesignSystemPage() {
+  const tristik = getProjet("tristik");
+  if (!tristik) throw new Error("Projet d'exemple manquant : tristik");
+
   return (
     <>
       <TileLayout
@@ -127,17 +136,28 @@ export default function DesignSystemPage() {
                     { value: "liste", label: "liste" },
                   ]}
                 />
-                <FilterGroup label="Filtrer par compétence">
-                  {competences.map((c) => (
-                    <FilterButton key={c} pressed={c === "collaborer"}>
+                <FilterGroup label="Filtrer par contexte">
+                  {contextes.map((c) => (
+                    <FilterButton key={c} pressed={c === "tous"}>
                       {c}
                     </FilterButton>
                   ))}
                 </FilterGroup>
                 <Legend />
               </PaneToolbar>
-              <div className="p-4">
-                <MonoLink href="/">ouvrir dans le graphe →</MonoLink>
+              <div className="flex flex-wrap items-center gap-4 p-4">
+                <Sigle sigle="TT" />
+                <Sigle sigle="TT" size="md" />
+                <Sigle sigle="TT" size="lg" />
+                <Sigle sigle="TT" size="xl" />
+                <Sigle sigle="RO" faded />
+                <NodeIcon shape="skill" large />
+                <NodeIcon shape="skill" large filled />
+                <NodeIcon shape="experience" />
+                <NodeIcon shape="experience" filled />
+                <Tag>react</Tag>
+                <Tag tone="accent">imposé</Tag>
+                <MonoLink href="/graphe/">ouvrir dans le graphe →</MonoLink>
               </div>
             </Pane>
 
@@ -182,26 +202,24 @@ export default function DesignSystemPage() {
         }
         side={
           <>
-            <Pane title="projets/tristik/README.md">
-              <PaneBody>
-                <div className="flex flex-col gap-1">
-                  <Eyebrow items={["projet", "IUT", "nov. 2026"]} />
-                  <Heading as="p" size="title">
-                    TrisTik
-                  </Heading>
-                  <p className="m-0 text-muted">Un Tétris sur une grille infinie, façon Dorfromantik.</p>
-                </div>
-                <TagList label="Technologies" tags={["react", "typescript", "canvas-2d", "tailwind"]} />
-                <MdSection title="lien avec collaborer">
-                  <p className="m-0">[À compléter]</p>
-                </MdSection>
+            <Pane title="détail — projet (en-tête, infos, compétences)">
+              <PaneBody padding="lg" className="gap-7">
+                <ProjectHeader projet={tristik} />
+                <ProjectInfos projet={tristik} />
+                <CompetencesMobilisees projet={tristik} />
                 <div className="flex flex-wrap gap-2">
                   <ButtonLink href="/">voir le projet →</ButtonLink>
                   <ButtonLink href="https://github.com" external variant="secondary">
-                    code source
+                    jouer en ligne ↗
                   </ButtonLink>
                 </div>
               </PaneBody>
+            </Pane>
+
+            <Pane title="carte projet (galerie)">
+              <div className="p-4">
+                <ProjectCard projet={tristik} />
+              </div>
             </Pane>
 
             <Pane title="construit.md">
@@ -216,19 +234,6 @@ export default function DesignSystemPage() {
                 ]}
               />
             </Pane>
-
-            <Terminal
-              entries={[
-                { command: "whoami", output: ["Bastien — BUT info, alternant chez Helfrich"] },
-                {
-                  command: "git log --oneline",
-                  output: [
-                    { hash: "a91f3e2", text: "TrisTik" },
-                    { hash: "7e1c0a4", text: "alternance chez Helfrich" },
-                  ],
-                },
-              ]}
-            />
           </>
         }
         footer={<Pager prev={{ href: "/", label: "Níðhöggr" }} next={{ href: "/", label: "AdvanGO Compta" }} />}

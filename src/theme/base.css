@@ -61,6 +61,23 @@
   min-width: 0;
 }
 
+/* Largeur choisie au séparateur : la colonne de détail est fixée, la principale prend le reste */
+@utility tile-sized {
+  flex: 0 0 var(--tile-side-width);
+  min-width: 0;
+}
+
+@utility tile-fill {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Colonne principale réduite (quand elle n'affiche qu'une liste) */
+@utility tile-compact {
+  flex: 1 1 --theme(--container-compact);
+  min-width: 0;
+}
+
 /* Défilement horizontal sans barre visible (onglets et filtres sur mobile) */
 @utility scroll-x {
   overflow-x: auto;

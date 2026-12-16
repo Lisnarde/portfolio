@@ -1,3 +1,5 @@
+import { cn } from "@/lib/cn";
+
 interface TagListProps {
   /** Nom de la liste : « Technologies ». */
   label: string;
@@ -17,6 +19,16 @@ export function TagList({ label, tags }: TagListProps) {
   );
 }
 
-export function Tag({ children }: { children: string }) {
-  return <span className="inline-block border border-border px-2 py-0.5 font-mono text-caption lowercase">{children}</span>;
+/** `accent` : marque particulière (« imposé »), en orange. */
+export function Tag({ children, tone = "default" }: { children: string; tone?: "default" | "accent" }) {
+  return (
+    <span
+      className={cn(
+        "inline-block border px-2 py-0.5 font-mono text-caption lowercase",
+        tone === "accent" ? "border-accent-ink text-accent-ink" : "border-border",
+      )}
+    >
+      {children}
+    </span>
+  );
 }

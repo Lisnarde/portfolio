@@ -1,0 +1,108 @@
+/*
+ * Style des croquis SVG (graphe, voisinage, parcours, niveaux).
+ * Les géométries (rayons, écarts) sont lues en JS via getComputedStyle.
+ */
+
+@utility sketch-edge {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: var(--sketch-stroke);
+  stroke-linecap: round;
+}
+
+@utility sketch-edge-dim {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: var(--sketch-stroke-thin);
+  stroke-dasharray: var(--sketch-dash);
+  stroke-linecap: round;
+  opacity: var(--sketch-dim-opacity);
+}
+
+@utility sketch-node {
+  fill: var(--surface);
+  stroke: var(--foreground);
+  stroke-width: var(--sketch-stroke);
+}
+
+/* Rond de projet : rempli clair pour que le sigle reste lisible */
+@utility sketch-node-project {
+  fill: var(--node-fill);
+  stroke: var(--foreground);
+  stroke-width: var(--sketch-stroke);
+}
+
+/* Projet sélectionné : contour épaissi (pas rempli, le sigle doit rester lisible) */
+@utility sketch-node-selected {
+  fill: var(--node-fill);
+  stroke: var(--foreground);
+  stroke-width: var(--sketch-stroke-bold);
+}
+
+/* Contour seul, posé sur la miniature d'un projet */
+@utility sketch-ring {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: var(--sketch-stroke);
+}
+
+@utility sketch-ring-selected {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: var(--sketch-stroke-bold);
+}
+
+@utility sketch-node-filled {
+  fill: var(--foreground);
+  stroke: var(--foreground);
+  stroke-width: var(--sketch-stroke);
+}
+
+@utility sketch-pencil {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--sketch-pencil);
+  stroke-linecap: round;
+}
+
+/* Tracé progressif : à poser sur un chemin qui a pathLength="1" */
+@utility sketch-draw {
+  stroke-dasharray: 1;
+  animation: --theme(--animate-draw);
+}
+
+@utility sketch-faded {
+  opacity: var(--sketch-faded-opacity);
+}
+
+@utility sketch-interactive {
+  cursor: pointer;
+  transition: opacity var(--duration-fast);
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+  }
+}
+
+/* Étiquette lisible même quand un lien passe dessous (halo couleur du fond) */
+@utility sketch-label {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: var(--sketch-label-halo);
+  stroke-linejoin: round;
+}
+
+/* Lien sans rapport avec la sélection : presque effacé */
+@utility sketch-edge-ghost {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: var(--sketch-stroke-thin);
+  stroke-dasharray: var(--sketch-dash);
+  stroke-linecap: round;
+  opacity: var(--sketch-ghost-opacity);
+}

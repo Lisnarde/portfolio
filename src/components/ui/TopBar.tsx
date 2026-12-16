@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site, workspaces } from "@/data/site";
+import { site, workspaceLabel, workspaces } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { Kbd } from "./Text";
 
@@ -31,7 +31,7 @@ export function TopBar({ onSearch }: TopBarProps) {
         <span className="max-md:-order-1">{site.user}</span>
       </div>
       <nav aria-label="Navigation principale" className="order-2 scroll-x flex md:order-1 md:flex-wrap">
-        {workspaces.map((ws, i) => {
+        {workspaces.map((ws) => {
           const current = isCurrent(pathname, ws.href);
           return (
             <Link
@@ -40,12 +40,10 @@ export function TopBar({ onSearch }: TopBarProps) {
               aria-current={current ? "page" : undefined}
               className={cn(
                 "flex min-h-touch shrink-0 items-center px-3.5 no-underline md:min-h-topbar md:px-4",
-                current
-                  ? "bg-surface font-bold text-foreground md:bg-accent md:text-on-accent"
-                  : "text-frame-text hover:bg-search-bg",
+                current ? "bg-accent font-bold text-on-accent" : "text-frame-text hover:bg-search-bg",
               )}
             >
-              {i + 1} {ws.label}
+              {workspaceLabel(ws)}
             </Link>
           );
         })}

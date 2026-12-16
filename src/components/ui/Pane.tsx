@@ -1,17 +1,17 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type PaneVariant = "default" | "active" | "terminal";
+export type PaneVariant = "default" | "active";
 export type PaneBackground = "plain" | "grid";
 
 interface PaneProps {
-  /** Nom de fichier affiché dans la barre de titre : « ~/README.md », « terminal »… */
+  /** Nom de fichier affiché dans la barre de titre : « ~/README.md », « post-mortem.md »… */
   title: ReactNode;
   /** `active` : panneau principal de la page (barre orange). */
   variant?: PaneVariant;
   /** `grid` : quadrillage des panneaux de croquis. */
   background?: PaneBackground;
-  /** Le panneau prend la hauteur restante de sa colonne. */
+  /** Le panneau prend la hauteur restante de sa colonne (et peut rétrécir en dessous de son contenu). */
   grow?: boolean;
   className?: string;
   children: ReactNode;
@@ -20,13 +20,11 @@ interface PaneProps {
 const titleVariants: Record<PaneVariant, string> = {
   default: "bg-strip text-strip-text font-normal",
   active: "bg-accent text-on-accent font-bold",
-  terminal: "bg-strip text-strip-text font-normal",
 };
 
 const bodyBackgrounds: Record<PaneVariant, Record<PaneBackground, string>> = {
   default: { plain: "bg-surface", grid: "bg-sketch-grid" },
   active: { plain: "bg-surface", grid: "bg-sketch-grid" },
-  terminal: { plain: "bg-terminal-bg", grid: "bg-terminal-bg" },
 };
 
 /** Fenêtre de la mosaïque : une barre de titre (h2) et un contenu. */
@@ -46,7 +44,7 @@ export function Pane({
       className={cn(
         "flex flex-col text-foreground",
         bodyBackgrounds[variant][background],
-        grow && "grow",
+        grow && "grow lg:min-h-0",
         className,
       )}
     >

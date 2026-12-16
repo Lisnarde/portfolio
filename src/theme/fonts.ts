@@ -10,7 +10,7 @@ export const fontSans = Ubuntu({
   display: "swap",
 });
 
-/** Barres de titre, navigation, tags, dates, terminal, étiquettes du graphe. */
+/** Barres de titre, navigation, tags, dates, étiquettes du graphe. */
 export const fontMono = Ubuntu_Mono({
   variable: "--font-mono-family",
   subsets: ["latin"],

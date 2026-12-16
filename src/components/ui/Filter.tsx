@@ -48,14 +48,14 @@ interface ToggleGroupProps<T extends string> {
   options: ToggleOption<T>[];
   value: T;
   onChange?: (value: T) => void;
-  /** Les options se partagent toute la largeur (mobile). */
+  /** Sur mobile, les options se partagent toute la largeur. */
   stretch?: boolean;
 }
 
 /** Bascule à options exclusives (« graphe / liste »), cadre plein `foreground`. */
 export function ToggleGroup<T extends string>({ label, options, value, onChange, stretch = false }: ToggleGroupProps<T>) {
   return (
-    <div role="group" aria-label={label} className={cn("flex border border-foreground", stretch && "w-full")}>
+    <div role="group" aria-label={label} className={cn("flex border border-foreground", stretch && "max-md:w-full")}>
       {options.map((option) => {
         const pressed = option.value === value;
         return (
@@ -66,7 +66,7 @@ export function ToggleGroup<T extends string>({ label, options, value, onChange,
             onClick={onChange ? () => onChange(option.value) : undefined}
             className={cn(
               "min-h-topbar cursor-pointer px-3.5 text-ui rounded-theme transition-colors",
-              stretch && "flex-1",
+              stretch && "max-md:flex-1",
               pressed ? "bg-foreground text-surface" : "bg-transparent text-foreground",
             )}
           >

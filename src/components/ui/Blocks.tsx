@@ -59,23 +59,47 @@ export function BulletList({ items }: { items: string[] }) {
   );
 }
 
+export type CaptureRatio = "capture" | "card" | "photo";
+
+const ratios: Record<CaptureRatio, string> = {
+  capture: "aspect-capture", // 21/9, page projet
+  card: "aspect-card", // 16/9, carte projet
+  photo: "aspect-photo", // portrait, accueil
+};
+
 interface CaptureProps {
   /** Chemin déjà préfixé par withBasePath. Sans image : un emplacement en attente. */
   src?: string;
   alt: string;
+  ratio?: CaptureRatio;
+  /** Texte de l'emplacement en attente (par défaut : `alt`). */
+  placeholder?: string;
+  /** Image importante (au-dessus de la ligne de flottaison) : pas de chargement différé. */
+  priority?: boolean;
 }
 
-/** Illustration de projet en 21/9. */
-export function Capture({ src, alt }: CaptureProps) {
+/** Illustration (capture de projet, photo), ou un emplacement en attente. */
+export function Capture({ src, alt, ratio = "capture", placeholder, priority = false }: CaptureProps) {
   if (!src) {
     return (
-      <div className="flex aspect-capture w-full items-center justify-center bg-placeholder font-mono text-ui text-muted">
-        {alt}
+      <div
+        role="img"
+        aria-label={`${alt} (à venir)`}
+        className={cn("flex w-full items-center justify-center bg-placeholder font-mono text-ui text-muted", ratios[ratio])}
+      >
+        <span aria-hidden="true">{placeholder ?? alt}</span>
       </div>
     );
   }
-  // eslint-disable-next-line @next/next/no-img-element -- export statique, pas d'optimisation d'image
-  return <img src={src} alt={alt} className="block aspect-capture w-full object-cover" loading="lazy" />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- export statique, pas d'optimisation d'image
+    <img
+      src={src}
+      alt={alt}
+      className={cn("block w-full object-cover", ratios[ratio])}
+      loading={priority ? "eager" : "lazy"}
+    />
+  );
 }
 
 export interface Crumb {

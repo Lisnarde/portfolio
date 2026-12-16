@@ -1,26 +1,21 @@
-import { cn } from "@/lib/cn";
+import { NodeIcon, type NodeShape } from "./NodeIcon";
 
-export type LegendShape = "project" | "skill" | "selection";
-
-const shapes: Record<LegendShape, string> = {
-  project: "size-2.5 rounded-full border-2 border-foreground",
-  skill: "size-2.5 border-2 border-foreground",
-  selection: "h-3 w-4.5 rounded-full border-2 border-accent",
-};
+export type LegendShape = NodeShape;
 
 const defaultItems: { shape: LegendShape; label: string }[] = [
   { shape: "project", label: "projet" },
   { shape: "skill", label: "compétence" },
+  { shape: "experience", label: "expérience" },
   { shape: "selection", label: "sélection" },
 ];
 
-/** Légende des croquis : projet (rond), compétence (carré), sélection (ellipse). */
+/** Légende des croquis : projet (rond), compétence (carré), expérience (petit rond), sélection (ellipse). */
 export function Legend({ items = defaultItems }: { items?: { shape: LegendShape; label: string }[] }) {
   return (
-    <ul aria-label="Légende" className="m-0 flex list-none gap-4 p-0 text-caption text-muted md:ml-auto">
+    <ul aria-label="Légende" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-ui">
       {items.map((item) => (
         <li key={item.label} className="flex items-center gap-1.5">
-          <span aria-hidden="true" className={cn("inline-block", shapes[item.shape])} />
+          <NodeIcon shape={item.shape} />
           {item.label}
         </li>
       ))}

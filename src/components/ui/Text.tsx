@@ -26,12 +26,13 @@ export function Eyebrow({ items }: { items: string[] }) {
   return <p className="m-0 font-mono text-caption text-accent-ink">{items.join(" · ")}</p>;
 }
 
-type HeadingSize = "title" | "display" | "display-lg";
+type HeadingSize = "title" | "display" | "display-lg" | "hero";
 
 const headingSizes: Record<HeadingSize, string> = {
   title: "text-title",
   display: "text-title md:text-display tracking-tight",
   "display-lg": "text-title md:text-display-lg tracking-tight",
+  hero: "text-display md:text-hero tracking-tight",
 };
 
 interface HeadingProps {
@@ -45,12 +46,30 @@ export function Heading({ as: Tag = "h1", size = "display", children }: HeadingP
   return <Tag className={cn("m-0 font-bold", headingSizes[size])}>{children}</Tag>;
 }
 
-type LeadSize = "md" | "lg";
+type LeadSize = "md" | "lg" | "intro";
+
+const leadSizes: Record<LeadSize, string> = {
+  md: "text-lead",
+  lg: "text-lead-lg",
+  intro: "text-lead-lg md:text-intro",
+};
 
 /** Chapeau sous un titre, en couleur secondaire. */
 export function Lead({ size = "md", children }: { size?: LeadSize; children: ReactNode }) {
   return (
-    <p className={cn("m-0 max-w-readable text-muted", size === "lg" ? "text-lead-lg" : "text-lead")}>{children}</p>
+    <p className={cn("m-0 max-w-readable text-muted", leadSizes[size])}>{children}</p>
+  );
+}
+
+/**
+ * Petit libellé mono au-dessus d'une liste : « compétences mobilisées · 2 ».
+ * `rule` : souligné d'un trait fin. Rendu en `h3` (titre de sous-partie).
+ */
+export function SectionLabel({ children, rule = false }: { children: ReactNode; rule?: boolean }) {
+  return (
+    <h3 className={cn("m-0 font-mono text-caption font-normal text-muted", rule && "border-b border-border pb-2")}>
+      {children}
+    </h3>
   );
 }
 

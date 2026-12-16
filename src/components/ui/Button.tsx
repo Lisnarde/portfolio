@@ -30,13 +30,29 @@ interface ButtonLinkProps {
   variant?: ButtonVariant;
   /** Lien hors du site (dépôt, prod) : ouvert tel quel, sans next/link. */
   external?: boolean;
+  /** Fichier à télécharger (CV…) : lien simple avec l'attribut `download`. */
+  download?: boolean;
   className?: string;
   children: ReactNode;
 }
 
 /** Lien qui a l'apparence d'un bouton (« voir le projet », « code source »…). */
-export function ButtonLink({ href, variant = "primary", external = false, className, children }: ButtonLinkProps) {
+export function ButtonLink({
+  href,
+  variant = "primary",
+  external = false,
+  download = false,
+  className,
+  children,
+}: ButtonLinkProps) {
   const classes = buttonClasses(variant, className);
+  if (download) {
+    return (
+      <a href={href} className={classes} download>
+        {children}
+      </a>
+    );
+  }
   if (external) {
     return (
       <a href={href} className={classes} rel="noopener noreferrer">
