@@ -20,9 +20,11 @@ export type DateCourte = `${number}-${number}` | `${number}`;
  * (lib/format.ts) : « nov. 2026 », « depuis oct. 2026 », « sept. 2024 – juin 2027 »…
  */
 export interface Periode {
-  /** Absent tant que la date n'est pas confirmée (affiché « [date] »). */
+  /** Début : « 2026-11 » ou « 2026 ». Absent tant que la date n'est pas confirmée (affiché « [date] »). */
   debut?: DateCourte;
+  /** Fin, même format. Absente : une seule date est affichée (« nov. 2026 »). */
   fin?: DateCourte;
+  /** Toujours en cours : affiché « depuis … », rond plein dans le parcours. */
   enCours?: boolean;
 }
 
@@ -93,25 +95,29 @@ export interface ProjetSaisi extends Periode {
   nom: string;
   /** Nom affiché là où la place manque (graphe, barres de titre) : « T3 ». Par défaut : `nom`. */
   nomCourt?: string;
-  /** Deux caractères dans le rond du projet : « TT », « NI »… Affichés s'il n'y a pas de miniature. */
+  /** Deux ou trois caractères dans le rond du projet : « TT », « NI »… Affichés s'il n'y a pas de miniature. */
   sigle: string;
+  /** Image dans le rond du projet (graphe, listes, cartes, en-têtes). Absente : le sigle. */
   miniature?: Miniature;
   /** « projet », « projet de groupe »… (première info de l'en-tête) */
   type: string;
-  /** Expérience dans laquelle le projet a été fait. Absent : projet perso. */
+  /** Expérience dans laquelle le projet a été fait (donne le contexte : IUT, alternance…). Absent : projet perso. */
   experience?: ExperienceId;
-  /** Projet imposé par l'IUT pour l'évaluation (Níðhöggr, T3-T4). */
+  /** Projet imposé par l'IUT pour l'évaluation (Níðhöggr, T3-T4) : tag « imposé » sur la carte. */
   imposeParIUT?: boolean;
   /** Une phrase, pour la galerie et le panneau de détail. */
   resume?: string;
   /** Description complète, pour la page projet. */
   description?: string;
-  /** Taille de l'équipe, affichée après le type : « 4 personnes ». */
+  /** Taille de l'équipe, affichée entre parenthèses après le type : « 4 personnes ». */
   equipe?: string;
-  cours?: string;
+  /** Mon rôle dans le projet, ligne « rôle » de la fiche « en bref ». */
   role?: string;
+  /** Technos en minuscules (« react », « typescript »…) : tags de la fiche et nœuds techno du graphe. */
   stack?: string[];
+  /** Dépôt (bouton « code source ») et mise en ligne (bouton « jouer en ligne »). */
   liens?: { depot?: Lien; prod?: Lien };
+  /** Capture d'écran : 16/9 dans la galerie, 21/9 en tête de la page projet. Absente : cadre vide « capture ». */
   capture?: Image;
   /** « Ce que j'ai construit » : une ligne par élément. */
   construit?: string[];
