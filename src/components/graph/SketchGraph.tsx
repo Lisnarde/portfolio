@@ -156,7 +156,7 @@ export default function SketchGraph({
                     x={p.x}
                     y={p.y + t.nodeSkill / 2 + t.labelGap}
                     textAnchor="middle"
-                    className={cn("sketch-label text-ui", isSel ? "fill-accent-ink font-bold" : "fill-foreground")}
+                    className={cn("sketch-label text-ui", isSel ? "fill-accent-ink font-semibold" : "fill-foreground")}
                   >
                     {n.label}
                   </text>
@@ -197,7 +197,7 @@ export default function SketchGraph({
                         textAnchor="middle"
                         dominantBaseline="central"
                         aria-hidden="true"
-                        className="fill-foreground text-micro font-bold"
+                        className="fill-foreground text-micro font-semibold"
                       >
                         {n.sigle}
                       </text>
@@ -209,7 +209,7 @@ export default function SketchGraph({
                       y={p.y}
                       textAnchor={left ? "end" : "start"}
                       dominantBaseline="middle"
-                      className="sketch-label fill-foreground text-ui font-bold"
+                      className="sketch-label fill-foreground text-ui font-semibold"
                     >
                       {n.label}
                     </text>
@@ -394,7 +394,7 @@ function Annotation({ loop, avoid, tokens: t, children }: { loop: Ellipse; avoid
       x={best.x}
       y={best.y}
       transform={`rotate(-4 ${best.x} ${best.y})`}
-      className="sketch-label fill-accent-ink font-hand text-lead"
+      className="sketch-label fill-accent-ink font-hand text-base"
     >
       {children}
     </text>

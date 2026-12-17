@@ -17,16 +17,16 @@ interface ProjectHeaderProps {
 export function ProjectHeader({ projet, variant = "panel", children }: ProjectHeaderProps) {
   const page = variant === "page";
   return (
-    <div className={cn("grid grid-cols-[auto_1fr] items-start gap-x-4", page ? "md:gap-x-8" : "md:gap-x-6")}>
+    <div className={cn("grid grid-cols-[auto_1fr] items-start gap-x-md", page ? "md:gap-x-lg" : "md:gap-x-md")}>
       <ProjectSigle projet={projet} size={page ? "xl" : "lg"} />
-      <div className="flex min-w-0 flex-col gap-1.5">
+      <div className="flex min-w-0 flex-col gap-xs">
         <Eyebrow items={[projet.type, contexteProjet(projet), formatPeriode(projet)]} />
-        <Heading as={page ? "h1" : "h3"} size={page ? "display-lg" : "display"}>
+        <Heading as={page ? "h1" : "h3"} size={page ? "xl" : "lg"}>
           {projet.nom}
         </Heading>
       </div>
-      <div className="col-span-2 mt-2 flex flex-col gap-4 md:col-span-1 md:col-start-2">
-        <Lead size="lg">{projet.resume}</Lead>
+      <div className="col-span-2 mt-xs flex flex-col gap-md md:col-span-1 md:col-start-2">
+        <Lead>{projet.resume}</Lead>
         {children}
       </div>
     </div>

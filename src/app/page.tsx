@@ -22,15 +22,15 @@ export default function AccueilPage() {
           <>
             <Pane title="accueil" variant="active" grow>
               <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-                <div className="flex flex-col gap-8 p-5 md:flex-row md:items-start md:justify-between md:gap-12 md:p-10 lg:px-12">
-                  <div className="flex max-w-readable flex-col gap-6">
-                    <Heading size="hero">{accueil.titre}</Heading>
-                    <Lead size="intro">{accueil.intro}</Lead>
-                    <div className="flex flex-col gap-3">
-                      <SectionLabel>en ce moment</SectionLabel>
-                      <ul className="m-0 flex list-none flex-col gap-2 p-0 text-lead">
+                <div className="flex flex-col gap-lg p-md md:flex-row md:items-start md:justify-between md:gap-xl md:p-xl">
+                  <div className="flex max-w-readable flex-col gap-lg">
+                    <Heading size="xl">{accueil.titre}</Heading>
+                    <Lead>{accueil.intro}</Lead>
+                    <div className="flex flex-col gap-sm">
+                      <SectionLabel>En ce moment</SectionLabel>
+                      <ul className="m-0 flex list-none flex-col gap-xs p-0 text-base">
                         {accueil.enCeMoment.map((item) => (
-                          <li key={item.label} className="flex items-center gap-3">
+                          <li key={item.label} className="flex items-center gap-sm">
                             <NodeIcon shape="project" filled={item.enCours} />
                             <span className="sr-only">{item.enCours ? "en cours : " : "ensuite : "}</span>
                             {item.label}
@@ -38,11 +38,11 @@ export default function AccueilPage() {
                         ))}
                       </ul>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      <ButtonLink href="/graphe/">explorer le graphe →</ButtonLink>
+                    <div className="flex flex-wrap gap-sm">
+                      <ButtonLink href="/graphe/">Explorer le graphe →</ButtonLink>
                       {accueil.cv && (
                         <ButtonLink href={encodeURI(withBasePath(accueil.cv))} download variant="secondary">
-                          télécharger mon CV (PDF)
+                          Télécharger mon CV (PDF)
                         </ButtonLink>
                       )}
                     </div>

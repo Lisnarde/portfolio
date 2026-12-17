@@ -5,10 +5,10 @@ import { cn } from "@/lib/cn";
 export type ButtonVariant = "primary" | "secondary";
 
 const base =
-  "inline-flex min-h-touch items-center gap-2 px-4.5 text-body no-underline rounded-theme transition-colors";
+  "inline-flex min-h-touch items-center gap-sm px-md font-sans text-base font-medium no-underline rounded-theme transition-colors";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-on-accent font-bold hover:bg-foreground hover:text-surface",
+  primary: "bg-accent text-on-accent hover:bg-foreground hover:text-surface",
   secondary: "border border-foreground text-foreground hover:bg-foreground hover:text-surface",
 };
 
@@ -36,7 +36,7 @@ interface ButtonLinkProps {
   children: ReactNode;
 }
 
-/** Lien qui a l'apparence d'un bouton (« voir le projet », « code source »…). */
+/** Lien qui a l'apparence d'un bouton (« Voir le projet → », « Code source ↗ »…). Majuscule initiale. */
 export function ButtonLink({
   href,
   variant = "primary",

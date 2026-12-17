@@ -5,7 +5,7 @@ export type { ButtonVariant } from "./Button";
 export { FilterGroup, FilterButton, ToggleGroup } from "./Filter";
 export type { ToggleOption } from "./Filter";
 export { Tag, TagList } from "./Tag";
-export { MdHeading, MdSection, Eyebrow, Heading, Lead, Muted, Kbd, SectionLabel } from "./Text";
+export { SectionLabel, LabeledSection, Eyebrow, Heading, Lead, Muted, Kbd } from "./Text";
 export { TopBar } from "./TopBar";
 export { StatusBar } from "./StatusBar";
 export { TileLayout } from "./TileLayout";

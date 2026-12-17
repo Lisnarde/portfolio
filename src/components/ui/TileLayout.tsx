@@ -12,7 +12,7 @@ interface TileLayoutProps {
   side?: ReactNode;
   /** Bas de la colonne principale (projet précédent / suivant…). */
   footer?: ReactNode;
-  /** `side` : la colonne principale se fait étroite pour laisser la place au détail. */
+  /** `side` : la colonne principale se fait étroite (part 1) et le détail prend la grande part (φ). */
   emphasis?: "main" | "side";
   /**
    * Largeur de la colonne latérale choisie au séparateur (px), `null` = par défaut.
@@ -69,7 +69,7 @@ export function TileLayout({ main, side, footer, emphasis = "main", sideWidth = 
         resizable && "lg:gap-0",
       )}
     >
-      <div className={cn(column, emphasis === "side" ? "tile-compact" : "tile-main", sized && "lg:tile-fill")}>
+      <div className={cn(column, emphasis === "side" ? "tile-side" : "tile-main", sized && "lg:tile-fill")}>
         {main}
         {footer}
       </div>

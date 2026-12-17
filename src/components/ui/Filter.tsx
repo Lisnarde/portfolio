@@ -10,7 +10,7 @@ interface FilterGroupProps {
 /** Rangée de filtres. Défile horizontalement sur mobile, passe à la ligne au-delà. */
 export function FilterGroup({ label, children }: FilterGroupProps) {
   return (
-    <div role="group" aria-label={label} className="scroll-x flex max-w-full gap-1 md:flex-wrap">
+    <div role="group" aria-label={label} className="scroll-x flex max-w-full gap-2xs md:flex-wrap">
       {children}
     </div>
   );
@@ -27,9 +27,9 @@ export function FilterButton({ pressed, className, type = "button", ...props }: 
       type={type}
       aria-pressed={pressed}
       className={cn(
-        "min-h-topbar shrink-0 cursor-pointer border px-3 text-ui rounded-theme transition-colors",
+        "min-h-topbar shrink-0 cursor-pointer border px-sm text-ui rounded-theme transition-colors",
         pressed
-          ? "border-accent bg-accent font-bold text-on-accent"
+          ? "border-accent bg-accent font-semibold text-on-accent"
           : "border-border bg-transparent text-foreground hover:border-foreground",
         className,
       )}
@@ -65,7 +65,7 @@ export function ToggleGroup<T extends string>({ label, options, value, onChange,
             aria-pressed={pressed}
             onClick={onChange ? () => onChange(option.value) : undefined}
             className={cn(
-              "min-h-topbar cursor-pointer px-3.5 text-ui rounded-theme transition-colors",
+              "min-h-topbar cursor-pointer px-md text-ui rounded-theme transition-colors",
               stretch && "max-md:flex-1",
               pressed ? "bg-foreground text-surface" : "bg-transparent text-foreground",
             )}

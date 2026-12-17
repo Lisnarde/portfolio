@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { MdHeading } from "./Text";
+import { SectionLabel } from "./Text";
 
-/** Bloc à contour fin (post-mortem : ce qui a marché / coincé / ce que j'en garde). */
+/** Bloc à contour fin (retour d'expérience : Ça a marché / Ça a coincé / J'en garde). */
 export function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 border border-border bg-surface p-4">
-      <MdHeading>{title}</MdHeading>
+    <div className="flex flex-col gap-xs border border-border bg-surface p-md">
+      <SectionLabel>{title}</SectionLabel>
       <p className="m-0">{children}</p>
     </div>
   );
@@ -15,7 +15,7 @@ export function Note({ title, children }: { title: string; children: ReactNode }
 
 /** Grille de blocs : empilés sur mobile, en colonnes au-delà. */
 export function NoteGrid({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-1 gap-2 p-4 md:grid-cols-3">{children}</div>;
+  return <div className="grid grid-cols-1 gap-sm p-md md:grid-cols-3">{children}</div>;
 }
 
 export interface ChecklistItem {
@@ -26,13 +26,13 @@ export interface ChecklistItem {
 /** Liste de cases à cocher en lecture seule (TODO.md). */
 export function Checklist({ items }: { items: ChecklistItem[] }) {
   return (
-    <ul className="m-0 flex list-none flex-col gap-2.5 px-5 py-4.5">
+    <ul className="m-0 flex list-none flex-col gap-sm px-lg py-md">
       {items.map((item) => (
-        <li key={item.label} className="flex items-start gap-2.5">
+        <li key={item.label} className="flex items-start gap-sm">
           <span
             aria-hidden="true"
             className={cn(
-              "mt-1 flex size-4 shrink-0 items-center justify-center border text-micro leading-none font-bold",
+              "mt-2xs flex size-4 shrink-0 items-center justify-center border text-micro leading-none font-semibold",
               item.done ? "border-accent bg-accent text-on-accent" : "border-foreground",
             )}
           >
@@ -51,7 +51,7 @@ export function Checklist({ items }: { items: ChecklistItem[] }) {
 /** Liste à puces simple dans un panneau (construit.md). */
 export function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="m-0 flex list-disc flex-col gap-1 py-4 pr-5 pl-10">
+    <ul className="m-0 flex list-disc flex-col gap-2xs py-md pr-lg pl-xl">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -147,12 +147,12 @@ function PagerItem({ link, hint, align }: { link: PagerLink; hint: string; align
     <Link
       href={link.href}
       className={cn(
-        "flex flex-1 flex-col bg-surface px-4 py-3 text-foreground no-underline hover:bg-selected-row",
+        "flex flex-1 flex-col bg-surface px-md py-sm text-foreground no-underline hover:bg-selected-row",
         align === "end" && "items-end text-right",
       )}
     >
       <span className="font-mono text-caption text-muted">{hint}</span>
-      <span className="font-bold">{link.label}</span>
+      <span className="font-semibold">{link.label}</span>
     </Link>
   );
 }

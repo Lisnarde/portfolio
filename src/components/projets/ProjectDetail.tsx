@@ -1,4 +1,5 @@
 import { ButtonLink, Pane, PaneBody } from "@/components/ui";
+import { majuscule } from "@/lib/format";
 import type { CompetenceId, Projet } from "@/data/types";
 import { CompetencesMobilisees } from "./CompetencesMobilisees";
 import { ProjectHeader } from "./ProjectHeader";
@@ -16,20 +17,20 @@ export function ProjectDetail({ projet, onSelectCompetence, grow = false }: Proj
   const { prod, depot } = projet.liens;
   return (
     <Pane title="détail — projet" grow={grow}>
-      <PaneBody padding="lg" className="gap-7">
+      <PaneBody padding="lg" className="gap-lg">
         <ProjectHeader projet={projet} />
         <ProjectInfos projet={projet} />
         <CompetencesMobilisees projet={projet} onSelectCompetence={onSelectCompetence} />
-        <div className="flex flex-wrap gap-2">
-          <ButtonLink href={`/projets/${projet.slug}/`}>voir le projet →</ButtonLink>
+        <div className="flex flex-wrap gap-sm">
+          <ButtonLink href={`/projets/${projet.slug}/`}>Voir le projet →</ButtonLink>
           {prod && (
             <ButtonLink href={prod.url} external variant="secondary">
-              {prod.label ?? "jouer en ligne"} ↗
+              {majuscule(prod.label ?? "jouer en ligne")} ↗
             </ButtonLink>
           )}
           {depot && (
             <ButtonLink href={depot.url} external variant="secondary">
-              {depot.label ?? "code source"} ↗
+              {majuscule(depot.label ?? "code source")} ↗
             </ButtonLink>
           )}
         </div>

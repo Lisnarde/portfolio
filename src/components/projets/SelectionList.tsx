@@ -1,4 +1,4 @@
-import { ListRow, MdHeading, NodeIcon, SelectableRow, SkillTile } from "@/components/ui";
+import { ListRow, NodeIcon, SectionLabel, SelectableRow, SkillTile } from "@/components/ui";
 import { competences } from "@/data/competences";
 import { experiences } from "@/data/parcours";
 import { projets } from "@/data/projets";
@@ -12,7 +12,7 @@ interface SelectionListProps {
   onSelect: (selection: Selection) => void;
 }
 
-const sectionTitle = "px-4 pt-6 pb-3 md:px-5";
+const sectionTitle = "px-md pt-lg pb-sm";
 
 /**
  * Vue liste du graphe : compétences, projets et expériences en HTML simple,
@@ -24,11 +24,11 @@ export function SelectionList({ selection, onSelect }: SelectionListProps) {
     selection.kind === "competence" ? new Set(projetsPourCompetence(selection.id).map((p) => p.slug)) : null;
 
   return (
-    <div className="flex flex-col pb-4">
+    <div className="flex flex-col pb-md">
       <div className={sectionTitle}>
-        <MdHeading>compétences BUT · {competences.length}</MdHeading>
+        <SectionLabel>Compétences BUT · {competences.length}</SectionLabel>
       </div>
-      <div className="grid grid-cols-2 gap-2 px-4 md:px-5">
+      <div className="grid grid-cols-2 gap-xs px-md">
         {competences.map((c) => {
           const n = projetsPourCompetence(c.id).length;
           return (
@@ -45,7 +45,7 @@ export function SelectionList({ selection, onSelect }: SelectionListProps) {
       </div>
 
       <div className={sectionTitle}>
-        <MdHeading>projets · {projets.length}</MdHeading>
+        <SectionLabel>Projets · {projets.length}</SectionLabel>
       </div>
       <div className="border-t border-border">
         {projets.map((p) => {
@@ -66,7 +66,7 @@ export function SelectionList({ selection, onSelect }: SelectionListProps) {
       </div>
 
       <div className={sectionTitle}>
-        <MdHeading>expériences · {experiences.length}</MdHeading>
+        <SectionLabel>Expériences · {experiences.length}</SectionLabel>
       </div>
       <ul className="m-0 list-none border-t border-border p-0">
         {experiences.map((e) => (
@@ -74,7 +74,7 @@ export function SelectionList({ selection, onSelect }: SelectionListProps) {
         ))}
       </ul>
 
-      <p className="m-0 px-4 pt-4 text-muted md:hidden">Touche un élément pour voir son détail.</p>
+      <p className="m-0 px-md pt-md text-muted md:hidden">Touche un élément pour voir son détail.</p>
     </div>
   );
 }

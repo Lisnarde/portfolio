@@ -62,7 +62,7 @@ export function Splitter({ label, value, min, max, onDrag, onStep, onReset, clas
       className={cn(
         // la zone de prise déborde de part et d'autre du trait de 4 px
         "relative w-tile shrink-0 cursor-col-resize touch-none bg-frame transition-colors hover:bg-accent focus-visible:bg-accent",
-        "before:absolute before:inset-y-0 before:-inset-x-1.5",
+        "before:absolute before:inset-y-0 before:-inset-x-xs",
         className,
       )}
     />

@@ -9,7 +9,7 @@ interface TagListProps {
 /** Tags de techno : texte mono minuscule dans un cadre fin. */
 export function TagList({ label, tags }: TagListProps) {
   return (
-    <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-1 p-0 font-mono text-caption">
+    <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-2xs p-0 font-mono text-caption">
       {tags.map((tag) => (
         <li key={tag}>
           <Tag>{tag}</Tag>
@@ -24,7 +24,7 @@ export function Tag({ children, tone = "default" }: { children: string; tone?: "
   return (
     <span
       className={cn(
-        "inline-block border px-2 py-0.5 font-mono text-caption lowercase",
+        "inline-block border px-sm py-2xs font-mono text-caption lowercase",
         tone === "accent" ? "border-accent-ink text-accent-ink" : "border-border",
       )}
     >

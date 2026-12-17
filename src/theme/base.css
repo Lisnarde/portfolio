@@ -12,8 +12,8 @@
     background: var(--frame);
     color: var(--foreground);
     font-family: --theme(--font-sans);
-    font-size: --theme(--text-body);
-    line-height: --theme(--text-body--line-height);
+    font-size: --theme(--text-base);
+    line-height: --theme(--text-base--line-height);
   }
 
   a {
@@ -50,9 +50,13 @@
   background-size: var(--grid-size) var(--grid-size);
 }
 
-/* Colonnes du gabarit en tuiles : principale large, latérale qui passe dessous */
+/*
+ * Colonnes du gabarit en tuiles : principale / latérale au rapport φ : 1
+ * (≈ 62 % / 38 %), la latérale passe dessous quand la place manque.
+ * Bases et parts de place libre sont dans le même rapport : il tient à toutes les largeurs.
+ */
 @utility tile-main {
-  flex: 999 1 --theme(--container-main);
+  flex: var(--layout-ratio) 1 --theme(--container-main);
   min-width: 0;
 }
 
@@ -69,12 +73,6 @@
 
 @utility tile-fill {
   flex: 1 1 0;
-  min-width: 0;
-}
-
-/* Colonne principale réduite (quand elle n'affiche qu'une liste) */
-@utility tile-compact {
-  flex: 1 1 --theme(--container-compact);
   min-width: 0;
 }
 

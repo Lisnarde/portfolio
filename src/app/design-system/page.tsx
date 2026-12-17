@@ -33,6 +33,7 @@ import {
   TileLayout,
   ToggleGroup,
   Breadcrumb,
+  SectionLabel,
 } from "@/components/ui";
 import { getProjet } from "@/data/projets";
 
@@ -61,17 +62,24 @@ const swatches = [
 ];
 
 const typeScale = [
-  { token: "hero · 68", className: "text-hero font-bold" },
-  { token: "display-lg · 48", className: "text-display-lg font-bold" },
-  { token: "display · 40", className: "text-display font-bold" },
-  { token: "title · 28", className: "text-title font-bold" },
-  { token: "intro · 21", className: "text-intro" },
-  { token: "lead-lg · 18", className: "text-lead-lg" },
-  { token: "lead · 17", className: "text-lead" },
-  { token: "body · 15", className: "text-body" },
+  { token: "xl · 42 · semibold (h1)", className: "text-xl font-semibold" },
+  { token: "lg · 26 · semibold (noms, titres de section)", className: "text-lg font-semibold" },
+  { token: "base · 16 · regular (texte courant)", className: "text-base" },
+  { token: "base · 16 · medium (boutons, libellés)", className: "text-base font-medium" },
+  { token: "base · 16 · light (légendes centrées)", className: "text-base font-light" },
   { token: "ui · 14 (mono)", className: "text-ui font-mono" },
   { token: "caption · 13 (mono)", className: "text-caption font-mono" },
   { token: "micro · 12 (mono)", className: "text-micro font-mono" },
+];
+
+const spacingScale = [
+  { token: "2xs · 4", className: "w-2xs" },
+  { token: "xs · 6", className: "w-xs" },
+  { token: "sm · 10", className: "w-sm" },
+  { token: "md · 16", className: "w-md" },
+  { token: "lg · 26", className: "w-lg" },
+  { token: "xl · 42", className: "w-xl" },
+  { token: "2xl · 68", className: "w-2xl" },
 ];
 
 const contextes = ["tous", "IUT", "alternance", "stage", "perso"];
@@ -88,25 +96,25 @@ export default function DesignSystemPage() {
             <Pane title="design-system.md" variant="active">
               <PaneBody padding="lg">
                 <Breadcrumb items={[{ label: "docs", href: "/" }, { label: "design-system" }]} />
-                <Eyebrow items={["référence", "style E", "palette Ubuntu"]} />
+                <Eyebrow items={["référence", "style E", "palette Ubuntu adoucie", "nombre d'or"]} />
                 <Heading>Design system</Heading>
                 <Lead>
                   Tokens et composants tirés des maquettes. Tout le style vit dans src/theme/, les composants
                   dans src/components/ui/.
                 </Lead>
-                <div className="flex flex-wrap gap-2">
-                  <ButtonLink href="/">bouton principal →</ButtonLink>
+                <div className="flex flex-wrap gap-sm">
+                  <ButtonLink href="/">Bouton principal →</ButtonLink>
                   <ButtonLink href="/" variant="secondary">
-                    bouton secondaire
+                    Bouton secondaire
                   </ButtonLink>
                 </div>
               </PaneBody>
             </Pane>
 
             <Pane title="couleurs.css">
-              <ul className="m-0 grid list-none grid-cols-2 gap-2 p-4 sm:grid-cols-4">
+              <ul className="m-0 grid list-none grid-cols-2 gap-sm p-md sm:grid-cols-4">
                 {swatches.map((s) => (
-                  <li key={s.token} className="flex flex-col gap-1">
+                  <li key={s.token} className="flex flex-col gap-2xs">
                     <span aria-hidden="true" className={`block h-10 border border-border ${s.className}`} />
                     <code className="font-mono text-caption">{s.token}</code>
                   </li>
@@ -122,8 +130,20 @@ export default function DesignSystemPage() {
                     <span className={t.className}>Salut, moi c&apos;est Bastien.</span>
                   </div>
                 ))}
-                <span className="font-hand text-lead text-accent-ink">4 projets ! (Kalam, annotations)</span>
+                <span className="font-hand text-base text-accent-ink">4 projets ! (Kalam, annotations)</span>
+                <SectionLabel>Petit libellé de section · 2</SectionLabel>
               </PaneBody>
+            </Pane>
+
+            <Pane title="espacements.css">
+              <ul className="m-0 flex list-none flex-col gap-xs p-md">
+                {spacingScale.map((sp) => (
+                  <li key={sp.token} className="flex items-center gap-sm">
+                    <span aria-hidden="true" className={`block h-sm bg-accent ${sp.className}`} />
+                    <code className="font-mono text-caption">{sp.token}</code>
+                  </li>
+                ))}
+              </ul>
             </Pane>
 
             <Pane title="croquis.svg — compétence : collaborer" background="grid" grow>
@@ -145,7 +165,7 @@ export default function DesignSystemPage() {
                 </FilterGroup>
                 <Legend />
               </PaneToolbar>
-              <div className="flex flex-wrap items-center gap-4 p-4">
+              <div className="flex flex-wrap items-center gap-md p-md">
                 <Sigle sigle="TT" />
                 <Sigle sigle="TT" size="md" />
                 <Sigle sigle="TT" size="lg" />
@@ -193,9 +213,9 @@ export default function DesignSystemPage() {
 
             <Pane title="post-mortem.md">
               <NoteGrid>
-                <Note title="ce qui a marché">[À compléter]</Note>
-                <Note title="ce qui a coincé">[À compléter]</Note>
-                <Note title="ce que j'en garde">[À compléter]</Note>
+                <Note title="Ça a marché">[À compléter]</Note>
+                <Note title="Ça a coincé">[À compléter]</Note>
+                <Note title="J'en garde">[À compléter]</Note>
               </NoteGrid>
             </Pane>
           </>
@@ -203,21 +223,21 @@ export default function DesignSystemPage() {
         side={
           <>
             <Pane title="détail — projet (en-tête, infos, compétences)">
-              <PaneBody padding="lg" className="gap-7">
+              <PaneBody padding="lg" className="gap-lg">
                 <ProjectHeader projet={tristik} />
                 <ProjectInfos projet={tristik} />
                 <CompetencesMobilisees projet={tristik} />
-                <div className="flex flex-wrap gap-2">
-                  <ButtonLink href="/">voir le projet →</ButtonLink>
+                <div className="flex flex-wrap gap-sm">
+                  <ButtonLink href="/">Voir le projet →</ButtonLink>
                   <ButtonLink href="https://github.com" external variant="secondary">
-                    jouer en ligne ↗
+                    Jouer en ligne ↗
                   </ButtonLink>
                 </div>
               </PaneBody>
             </Pane>
 
             <Pane title="carte projet (galerie)">
-              <div className="p-4">
+              <div className="p-md">
                 <ProjectCard projet={tristik} />
               </div>
             </Pane>

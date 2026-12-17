@@ -3,10 +3,10 @@ import { cn } from "@/lib/cn";
 export type SigleSize = "sm" | "md" | "lg" | "xl";
 
 const sizes: Record<SigleSize, string> = {
-  sm: "size-8 font-mono text-micro font-bold", // lignes de liste
-  md: "size-9 font-mono text-micro font-bold", // cartes de projet, puces de projet
+  sm: "size-8 font-mono text-micro font-semibold", // lignes de liste
+  md: "size-9 font-mono text-micro font-semibold", // cartes de projet, puces de projet
   lg: "size-14 text-ui font-medium", // en-tête du panneau de détail
-  xl: "size-22 text-title font-medium", // en-tête de page projet
+  xl: "size-22 text-lg font-medium", // en-tête de page projet
 };
 
 interface SigleProps {

@@ -20,17 +20,17 @@ export function ProjectCard({ projet }: { projet: Projet }) {
         alt={projet.capture?.alt ?? `capture de ${projet.nom}`}
         placeholder="capture"
       />
-      <div className="flex flex-col gap-3 p-4 md:p-5">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-sm p-md">
+        <div className="flex flex-wrap items-center gap-sm">
           <ProjectSigle projet={projet} size="md" />
-          <h3 className="m-0 text-title font-bold">{projet.nom}</h3>
+          <h3 className="m-0 text-lg font-semibold">{projet.nom}</h3>
           {projet.imposeParIUT && <Tag tone="accent">imposé</Tag>}
         </div>
         <p className="m-0 font-mono text-caption text-muted">{metaProjet(projet)}</p>
-        <p className="m-0 text-lead">{projet.resume}</p>
-        <ul aria-label="Compétences BUT" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 font-mono text-caption">
+        <p className="m-0 text-base">{projet.resume}</p>
+        <ul aria-label="Compétences BUT" className="m-0 flex list-none flex-wrap gap-x-md gap-y-2xs p-0 font-mono text-caption">
           {competencesDuProjet(projet).map((id) => (
-            <li key={id} className="flex items-center gap-2">
+            <li key={id} className="flex items-center gap-xs">
               <NodeIcon shape="skill" />
               {getCompetence(id).label}
             </li>

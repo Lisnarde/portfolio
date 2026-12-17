@@ -20,19 +20,19 @@ export function SkillTile({ label, count, countLabel, pressed, faded = false, on
       aria-pressed={pressed}
       onClick={onSelect}
       className={cn(
-        "flex w-full cursor-pointer flex-col gap-2.5 border p-3.5 text-left rounded-theme transition-colors md:p-4",
+        "flex w-full cursor-pointer flex-col gap-sm border p-md text-left rounded-theme transition-colors",
         pressed
           ? "border-accent bg-selected-row outline outline-1 -outline-offset-2 outline-accent"
           : "border-border bg-transparent hover:border-foreground",
         faded && !pressed ? "text-faded" : "text-foreground",
       )}
     >
-      <span className="flex items-center gap-3 font-mono text-ui font-bold">
+      <span className="flex items-center gap-sm font-mono text-ui font-semibold">
         <NodeIcon shape="skill" large filled={pressed} faded={faded && !pressed} />
         {label}
       </span>
-      <span className="flex items-center gap-2.5">
-        <span aria-hidden="true" className="flex gap-1">
+      <span className="flex items-center gap-sm">
+        <span aria-hidden="true" className="flex gap-2xs">
           {Array.from({ length: count }, (_, i) => (
             <span key={i} className={cn("size-2.5", pressed ? "bg-foreground" : faded ? "bg-faded" : "bg-strip")} />
           ))}

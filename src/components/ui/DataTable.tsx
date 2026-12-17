@@ -5,8 +5,8 @@ import { cn } from "@/lib/cn";
 export function Table({ caption, children }: { caption: ReactNode; children: ReactNode }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-body">
-        <caption className="px-3 pt-3.5 pb-1.5 text-left font-mono text-caption text-muted">{caption}</caption>
+      <table className="w-full border-collapse text-base">
+        <caption className="px-sm pt-md pb-xs text-left font-mono text-caption text-muted">{caption}</caption>
         {children}
       </table>
     </div>
@@ -19,7 +19,7 @@ export function TableHead({ columns }: { columns: string[] }) {
     <thead>
       <tr className="font-mono text-caption text-muted">
         {columns.map((col) => (
-          <th key={col} scope="col" className="px-3 py-2 text-left font-normal">
+          <th key={col} scope="col" className="px-sm py-xs text-left font-normal">
             {col}
           </th>
         ))}
@@ -39,7 +39,7 @@ export function TableRow({ selected = false, children }: { selected?: boolean; c
 /** Première cellule d'une ligne : le nom, en gras ; « ▸ » si la ligne est sélectionnée. */
 export function RowHeader({ selected = false, children }: { selected?: boolean; children: ReactNode }) {
   return (
-    <th scope="row" className="px-3 py-3.5 text-left font-bold whitespace-nowrap">
+    <th scope="row" className="px-sm py-md text-left font-semibold whitespace-nowrap">
       {selected && (
         <span aria-hidden="true" className="text-accent-ink">
           ▸{" "}
@@ -60,5 +60,5 @@ const cellTones: Record<CellTone, string> = {
 };
 
 export function Cell({ tone = "text", nowrap = false, children }: { tone?: CellTone; nowrap?: boolean; children: ReactNode }) {
-  return <td className={cn("px-3 py-3.5", cellTones[tone], nowrap && "whitespace-nowrap")}>{children}</td>;
+  return <td className={cn("px-sm py-md", cellTones[tone], nowrap && "whitespace-nowrap")}>{children}</td>;
 }

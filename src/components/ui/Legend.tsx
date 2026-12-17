@@ -12,9 +12,9 @@ const defaultItems: { shape: LegendShape; label: string }[] = [
 /** Légende des croquis : projet (rond), compétence (carré), expérience (petit rond), sélection (ellipse). */
 export function Legend({ items = defaultItems }: { items?: { shape: LegendShape; label: string }[] }) {
   return (
-    <ul aria-label="Légende" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-ui">
+    <ul aria-label="Légende" className="m-0 flex list-none flex-wrap gap-x-md gap-y-2xs p-0 text-ui">
       {items.map((item) => (
-        <li key={item.label} className="flex items-center gap-1.5">
+        <li key={item.label} className="flex items-center gap-xs">
           <NodeIcon shape={item.shape} />
           {item.label}
         </li>

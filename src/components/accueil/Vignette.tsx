@@ -89,7 +89,7 @@ function ProjetPro() {
           <g key={item.label}>
             <rect x={70} y={y - 11} width={22} height={22} className="sketch-node" />
             {item.done && <path className="sketch-pencil" d={`M74 ${y} L80 ${y + 7} L90 ${y - 9}`} />}
-            <text x={106} y={y} dominantBaseline="central" className="fill-foreground font-hand text-lead">
+            <text x={106} y={y} dominantBaseline="central" className="fill-foreground font-hand text-base">
               {item.label}
             </text>
           </g>

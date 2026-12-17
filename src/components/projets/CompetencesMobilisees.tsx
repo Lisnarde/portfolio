@@ -14,14 +14,14 @@ export function CompetencesMobilisees({ projet, onSelectCompetence }: Competence
   const ids = competencesDuProjet(projet);
   return (
     <div className="flex flex-col">
-      <SectionLabel rule>compétences mobilisées · {ids.length}</SectionLabel>
+      <SectionLabel rule>Compétences mobilisées · {ids.length}</SectionLabel>
       <ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
         {ids.map((id) => {
           const label = getCompetence(id).label;
           return (
-            <li key={id} className="flex flex-col gap-1.5 py-4">
-              <span className="flex items-center gap-3 font-mono text-ui font-bold">
-                <NodeIcon shape="skill" large />
+            <li key={id} className="grid grid-cols-[auto_1fr] items-center gap-x-sm gap-y-xs py-md">
+              <NodeIcon shape="skill" large />
+              <span className="font-mono text-ui font-semibold">
                 {onSelectCompetence ? (
                   <button
                     type="button"
@@ -34,7 +34,7 @@ export function CompetencesMobilisees({ projet, onSelectCompetence }: Competence
                   label
                 )}
               </span>
-              <p className="m-0 pl-7.5 text-lead">{projet.competences[id]}</p>
+              <p className="col-start-2 m-0 text-base">{projet.competences[id]}</p>
             </li>
           );
         })}

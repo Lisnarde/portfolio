@@ -1,22 +1,35 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Intertitre façon Markdown : « ## lien avec collaborer ». */
-export function MdHeading({ children, as: Tag = "h3" }: { children: ReactNode; as?: "h3" | "h4" }) {
+/**
+ * Petit libellé de section dans le contenu : Poppins Medium, `accent-ink`,
+ * majuscule initiale (« Compétences mobilisées · 2 », « Ça a marché »).
+ * `rule` : souligné d'un trait fin. Rendu en `h3` (titre de sous-partie) par défaut.
+ */
+export function SectionLabel({
+  children,
+  rule = false,
+  as: Tag = "h3",
+}: {
+  children: ReactNode;
+  rule?: boolean;
+  as?: "h3" | "h4";
+}) {
   return (
-    <Tag className="m-0 font-mono text-ui font-bold text-accent-ink">
-      <span aria-hidden="true">## </span>
+    <Tag
+      className={cn("m-0 font-sans text-base font-medium text-accent-ink", rule && "border-b border-border pb-sm")}
+    >
       {children}
     </Tag>
   );
 }
 
-/** Un intertitre Markdown suivi de son texte. */
-export function MdSection({ title, children }: { title: ReactNode; children: ReactNode }) {
+/** Un libellé de section suivi de son texte. */
+export function LabeledSection({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1">
-      <MdHeading>{title}</MdHeading>
-      <div className="flex flex-col gap-2">{children}</div>
+    <div className="flex flex-col gap-2xs">
+      <SectionLabel>{title}</SectionLabel>
+      <div className="flex flex-col gap-xs">{children}</div>
     </div>
   );
 }
@@ -26,13 +39,12 @@ export function Eyebrow({ items }: { items: string[] }) {
   return <p className="m-0 font-mono text-caption text-accent-ink">{items.join(" · ")}</p>;
 }
 
-type HeadingSize = "title" | "display" | "display-lg" | "hero";
+/** `xl` : h1 des pages (42, 26 sur mobile). `lg` : noms dans les en-têtes, titres de section (26). */
+type HeadingSize = "lg" | "xl";
 
 const headingSizes: Record<HeadingSize, string> = {
-  title: "text-title",
-  display: "text-title md:text-display tracking-tight",
-  "display-lg": "text-title md:text-display-lg tracking-tight",
-  hero: "text-display md:text-hero tracking-tight",
+  lg: "text-lg",
+  xl: "text-lg md:text-xl tracking-tight",
 };
 
 interface HeadingProps {
@@ -42,35 +54,13 @@ interface HeadingProps {
   children: ReactNode;
 }
 
-export function Heading({ as: Tag = "h1", size = "display", children }: HeadingProps) {
-  return <Tag className={cn("m-0 font-bold", headingSizes[size])}>{children}</Tag>;
+export function Heading({ as: Tag = "h1", size = "xl", children }: HeadingProps) {
+  return <Tag className={cn("m-0 font-semibold", headingSizes[size])}>{children}</Tag>;
 }
-
-type LeadSize = "md" | "lg" | "intro";
-
-const leadSizes: Record<LeadSize, string> = {
-  md: "text-lead",
-  lg: "text-lead-lg",
-  intro: "text-lead-lg md:text-intro",
-};
 
 /** Chapeau sous un titre, en couleur secondaire. */
-export function Lead({ size = "md", children }: { size?: LeadSize; children: ReactNode }) {
-  return (
-    <p className={cn("m-0 max-w-readable text-muted", leadSizes[size])}>{children}</p>
-  );
-}
-
-/**
- * Petit libellé mono au-dessus d'une liste : « compétences mobilisées · 2 ».
- * `rule` : souligné d'un trait fin. Rendu en `h3` (titre de sous-partie).
- */
-export function SectionLabel({ children, rule = false }: { children: ReactNode; rule?: boolean }) {
-  return (
-    <h3 className={cn("m-0 font-mono text-caption font-normal text-muted", rule && "border-b border-border pb-2")}>
-      {children}
-    </h3>
-  );
+export function Lead({ children }: { children: ReactNode }) {
+  return <p className="m-0 max-w-readable text-base text-muted">{children}</p>;
 }
 
 /** Texte secondaire courant. */
@@ -83,7 +73,7 @@ export function Kbd({ children, tone = "frame" }: { children: string; tone?: "fr
   return (
     <kbd
       className={cn(
-        "border px-1.5 font-mono text-micro",
+        "border px-xs font-mono text-micro",
         tone === "frame" ? "border-search-border" : "border-border",
       )}
     >

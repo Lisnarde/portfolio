@@ -9,7 +9,7 @@ interface StatusBarProps {
 /** Barre d'état en bas de page, sur le cadre. */
 export function StatusBar({ items }: StatusBarProps) {
   return (
-    <footer className="flex min-h-titlebar flex-wrap items-center gap-x-4 px-3 font-mono text-caption text-frame-text">
+    <footer className="flex min-h-titlebar flex-wrap items-center gap-x-md px-sm font-mono text-caption text-frame-text">
       {items.map((item, i) => (
         <Fragment key={item}>
           {i > 0 && (

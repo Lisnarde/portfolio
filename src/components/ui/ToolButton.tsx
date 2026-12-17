@@ -15,7 +15,7 @@ export function ToolButton({ label, className, type = "button", children, ...pro
       aria-label={label}
       title={label}
       className={cn(
-        "flex min-h-topbar min-w-topbar cursor-pointer items-center justify-center border border-foreground bg-surface px-2 font-mono text-ui text-foreground rounded-theme transition-colors hover:bg-foreground hover:text-surface",
+        "flex min-h-topbar min-w-topbar cursor-pointer items-center justify-center border border-foreground bg-surface px-sm font-mono text-ui text-foreground rounded-theme transition-colors hover:bg-foreground hover:text-surface",
         className,
       )}
       {...props}
@@ -28,7 +28,7 @@ export function ToolButton({ label, className, type = "button", children, ...pro
 /** Rangée de boutons d'outils, alignée à droite sous un dessin. */
 export function ToolBar({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="flex justify-end gap-1 px-3 pb-3">
+    <div role="group" aria-label={label} className="flex justify-end gap-xs px-md pb-md">
       {children}
     </div>
   );

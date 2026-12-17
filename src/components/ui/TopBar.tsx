@@ -26,7 +26,7 @@ export function TopBar({ onSearch }: TopBarProps) {
 
   return (
     <header className="z-(--z-topbar) flex flex-col bg-frame font-mono text-ui text-frame-text md:flex-row md:items-stretch md:justify-between">
-      <div className="order-1 flex items-center justify-between pl-3 md:order-2 md:gap-4 md:py-1 md:pr-2 md:pl-0">
+      <div className="order-1 flex items-center justify-between pl-sm md:order-2 md:gap-md md:py-2xs md:pr-xs md:pl-0">
         <SearchButton onSearch={onSearch} />
         <span className="max-md:-order-1">{site.user}</span>
       </div>
@@ -39,8 +39,8 @@ export function TopBar({ onSearch }: TopBarProps) {
               href={ws.href}
               aria-current={current ? "page" : undefined}
               className={cn(
-                "flex min-h-touch shrink-0 items-center px-3.5 no-underline md:min-h-topbar md:px-4",
-                current ? "bg-accent font-bold text-on-accent" : "text-frame-text hover:bg-search-bg",
+                "flex min-h-touch shrink-0 items-center px-md no-underline md:min-h-topbar",
+                current ? "bg-accent font-semibold text-on-accent" : "text-frame-text hover:bg-search-bg",
               )}
             >
               {workspaceLabel(ws)}
@@ -61,7 +61,7 @@ function SearchButton({ onSearch }: TopBarProps) {
       aria-label="chercher projet, techno…"
       className={cn(
         "flex cursor-pointer items-center justify-center text-frame-text rounded-theme",
-        "size-touch-mobile md:size-auto md:min-h-titlebar md:min-w-search md:justify-start md:gap-2.5 md:border md:border-search-border md:bg-search-bg md:px-2",
+        "size-touch-mobile md:size-auto md:min-h-titlebar md:min-w-search md:justify-start md:gap-sm md:border md:border-search-border md:bg-search-bg md:px-sm",
       )}
     >
       <span aria-hidden="true" className="text-accent max-md:hidden">

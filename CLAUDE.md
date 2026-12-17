@@ -6,7 +6,7 @@ Portfolio personnel pour le BUT Informatique (S5-S6). Il présente qui je suis, 
 Concept : un **graphe de connaissances**. Les nœuds sont les projets, les compétences, les expériences et les technos. Les liens portent du sens (`mobilise`, `renforce`…). Quand on sélectionne un nœud (projet ou compétence), il est entouré au crayon, ses voisins restent nets et le reste s'estompe.
  
 Maquettes (canvas Claude Design) : https://claude.ai/artifact/RCkna7mu9jubUrJRtbpHmg
-- page **« Maquettes actuelles »** : la référence visuelle (version v2). En cas de doute, on suit ces maquettes.
+- page **« Maquettes actuelles »** : la référence visuelle (version v2, revue avec les conseils d'un designer : Poppins, orange adouci, nombre d'or). En cas de doute, on suit ces maquettes.
 - page **« Composants »** : les composants réutilisés d'une page à l'autre (voir plus bas).
 - page **« Tests »** : anciennes pistes et anciennes versions, **à ne pas suivre** (terminal, README d'intro, filtres, parcours façon git… tout ça a été abandonné).
  
@@ -36,7 +36,7 @@ Maquettes (canvas Claude Design) : https://claude.ai/artifact/RCkna7mu9jubUrJRtb
 ## Thème (centralisé)
 Tout le style visuel (couleurs, polices, rayons…) se règle à **un seul endroit**, pour pouvoir changer l'identité du site rapidement.
 - `src/theme/theme.css` : variables CSS exposées à Tailwind via `@theme inline` → classes `bg-frame`, `bg-surface`, `text-foreground`, `text-muted`, `text-accent-ink`, `border-border`, `rounded-theme`, `font-sans`, `font-mono`… (liste complète dans `docs/design-system.md`). Pas de mode sombre : le cadre est déjà sombre, les panneaux restent clairs.
-- `src/theme/fonts.ts` : polices chargées via `next/font` (actuellement **Ubuntu** / **Ubuntu Mono**, + **Kalam** pour les annotations manuscrites).
+- `src/theme/fonts.ts` : polices chargées via `next/font` (actuellement **Poppins** pour le texte, **Ubuntu Mono** pour l'interface, + **Kalam** pour les annotations manuscrites).
 - Les composants n'utilisent **jamais** de couleur ou de police en dur (`#hex`, `bg-zinc-500`, `font-family`…) : uniquement les tokens du thème. Besoin d'une nouvelle couleur → on l'ajoute dans `theme.css`.
 - Le style du graphe Cytoscape lit aussi ces variables (via `getComputedStyle`), pas de couleurs dupliquées.
 - Chaque couleur ajoutée doit respecter le contraste WCAG AA sur le fond où elle est posée.
@@ -53,7 +53,7 @@ Le design est **décomposé en tokens et en composants réutilisables**, jamais 
 - Changer l'identité du site (palette, police, arrondis, densité) doit se faire en modifiant **uniquement** `src/theme/`, sans toucher aux composants.
  
 ## Direction visuelle : style « E » (bureau en tuiles)
-Le site ressemble à un **gestionnaire de fenêtres en mosaïque** (type i3), aux couleurs d'Ubuntu. Le but : un style personnel, qui ne fait pas « site généré par IA » (pas de dégradés, pas de cartes arrondies avec ombre, pas de pastilles en pilule).
+Le site ressemble à un **gestionnaire de fenêtres en mosaïque** (type i3), avec une palette inspirée d'Ubuntu (orange adouci). Le but : un style personnel, qui ne fait pas « site généré par IA » (pas de dégradés, pas de cartes arrondies avec ombre, pas de pastilles en pilule).
  
 ### Principes
 - **Carré partout** : `rounded-theme` = `0`. Aucun arrondi (seules exceptions : les ronds qui *représentent* un projet ou une expérience, et le cercle de sélection).
@@ -64,10 +64,10 @@ Le site ressemble à un **gestionnaire de fenêtres en mosaïque** (type i3), au
   - barre du panneau « actif » (le contenu principal de la page) : fond `accent`, texte `on-accent`, en gras.
 - **Contraste volontaire** : l'interface est rigide et carrée, le graphe est dessiné à la main (voir plus bas). C'est ce mélange qui donne le caractère du site.
 - **Lisibilité du texte** : corps 16 px, interligne 1,6, lignes de texte limitées à ~600 px dans un panneau de détail et ~760 px dans une page (jamais toute la largeur d'un grand écran).
-- Petits libellés de section en mono `muted` (ex. `compétences mobilisées · 2`) ; dans les listes, les sections s'écrivent comme du Markdown, en mono `accent-ink` : `## compétences BUT · 6`.
+- **Petits libellés de section** (dans le contenu, pas dans les barres) : Poppins Medium, couleur `accent-ink`, majuscule initiale, sans `##` : « En ce moment », « Compétences mobilisées · 2 », « Compétences BUT · 6 », « Ça a marché », « Alternance · en cours ».
 - Infos d'un élément sous forme de lignes **clé / valeur** (`<dl>` : clé en mono `muted`, valeur en texte normal).
 - Les tags de techno : texte mono minuscule dans un cadre fin (`react`, `typescript`…).
-- Boutons : principal = fond `accent` + texte `on-accent` en gras ; secondaire = contour 1 px `foreground`. Hauteur mini 44 px.
+- Boutons : principal = fond `accent` + texte `on-accent` ; secondaire = contour 1 px `foreground`. Texte en Poppins Medium avec majuscule initiale (« Explorer le graphe → », « Télécharger mon CV (PDF) », « Voir le projet → »). Hauteur mini 44 px.
 - Pas de filtres (ni sur le graphe, ni sur la liste des projets) : on clique directement sur ce qu'on veut voir.
  
 ### Formes = types d'éléments (partout sur le site)
@@ -77,7 +77,7 @@ La même forme désigne toujours le même type, dans le graphe, les listes, les 
 - **expérience** = **petit rond** (plein si en cours).
 - **sélection** = cercle irrégulier au crayon, couleur `accent`.
  
-### Palette retenue : Ubuntu
+### Palette retenue : Ubuntu adoucie
 Valeurs pour les tokens primitifs (les noms sémantiques sont à caler sur ceux de `theme.css`) :
  
 | Rôle sémantique | Valeur | Usage |
@@ -89,11 +89,11 @@ Valeurs pour les tokens primitifs (les noms sémantiques sont à caler sur ceux 
 | `foreground` | `#2C001E` | texte principal, nœuds pleins |
 | `muted` | `#4E2A3F` | texte secondaire |
 | `strip` / `strip-text` | `#5E2750` / `#FFFFFF` | barres de titre des panneaux |
-| `accent` | `#E95420` | orange Ubuntu : sélection, liens actifs, bouton principal |
-| `on-accent` | `#2C001E` | texte posé sur l'accent |
-| `accent-ink` | `#B03D0E` | texte orange sur fond clair (l'accent pur ne passe pas AA en petit texte) |
+| `accent` | `#E57851` | orange adouci (conseil du designer, remplace l'orange Ubuntu `#E95420`) : sélection, liens actifs, bouton principal, barre active |
+| `on-accent` | `#2C001E` | texte posé sur l'accent (≈ 5:1) |
+| `accent-ink` | `#A84A28` | texte orange sur fond clair (≈ 5,2:1 sur `surface`). **Ne jamais écrire de texte en `accent` sur fond clair** : il ne passe pas AA. |
 | `border` | `#CDBFC7` | contours, séparateurs |
-| `selected-row` | `#F1E1D8` | élément sélectionné dans une liste |
+| `selected-row` | `#F8E6DE` | élément sélectionné dans une liste |
 | `placeholder` / `node-fill` | `#EAE2E6` | fond des photos et captures absentes / intérieur des ronds de projet |
 | `faded` | `#806575` | texte d'un élément hors de la sélection (4,7:1 sur `surface`) |
 | `grid-line` | `rgba(0,0,0,0.055)` | quadrillage léger (24 px) des panneaux de croquis |
@@ -101,9 +101,22 @@ Valeurs pour les tokens primitifs (les noms sémantiques sont à caler sur ceux 
 D'autres palettes ont été testées (Mint, Breeze, Gruvbox, Nord, Ambre, Alsace) : le système de tokens doit permettre d'en changer en ne modifiant que `theme.css`. Option possible plus tard : laisser le visiteur choisir sa palette.
  
 ### Polices
-- **Ubuntu** : texte courant et titres.
-- **Ubuntu Mono** : barres de titre, navigation, tags, dates, libellés, étiquettes du graphe, initiales des projets.
+- **Poppins** (remplace Ubuntu, conseil du designer) :
+  - **SemiBold (600)** pour les titres (`h1`, `h2`, noms de projets) ;
+  - **Medium (500)** pour les boutons et les petits libellés de section ;
+  - **Regular (400)** pour le texte courant ;
+  - **Light (300)** pour les courtes légendes centrées, comme le texte des tuiles de l'accueil.
+  Pas de graisse 700 : 600 suffit et évite l'effet trop lourd.
+- **Ubuntu Mono** : ce qui relève de « l'interface » : barres de titre, navigation, recherche, barre d'état, tags, dates, clés des listes clé / valeur, étiquettes du graphe, initiales des projets.
 - **Kalam** : uniquement pour les petites annotations manuscrites dans les croquis. Jamais pour du texte important.
+ 
+### Proportions : le nombre d'or (φ ≈ 1,618)
+Validé par le designer : les proportions s'appuient sur le **nombre d'or**, ce qui donne une harmonie sans avoir à tout régler à l'œil.
+- **Échelle typographique** (tokens dans `theme.css`) : chaque niveau = le précédent × φ, à partir du corps de 16 px → `text-base` 16, `text-lg` 26 (titres de section, noms dans les en-têtes), `text-xl` 42 (`h1` des pages). Les petits textes (13–15 px) restent hors échelle pour la lisibilité.
+- **Espacements** : suite proche de Fibonacci → 4, 6, 10, 16, 26, 42, 68 px (`--space-*`). Pas de valeurs intermédiaires inventées.
+- **Mise en page** : quand deux colonnes se partagent la largeur (colonne principale / colonne de détail), le rapport par défaut vise ≈ φ : 1 (≈ 62 % / 38 %). Le séparateur déplaçable revient à ce rapport au double-clic.
+- **Images et blocs libres** : préférer des rapports proches de φ (ex. la photo de l'accueil) quand rien d'autre n'impose le format ; les captures gardent leurs formats (16/9 dans les cartes, 21/9 en tête de page projet).
+- Ces valeurs sont des tokens : on ne les écrit jamais en dur dans un composant. En cas d'écart de quelques pixels avec les maquettes (ex. `h1` de l'accueil à 46 px), **ce sont ces tokens qui font foi**.
  
 ### Le graphe en « croquis »
 - Fond du panneau : `surface` + quadrillage léger (`grid-line`, 24 px).
@@ -123,18 +136,18 @@ D'autres palettes ont été testées (Mint, Breeze, Gruvbox, Nord, Ambre, Alsace
 - Pas de panneau terminal (abandonné : en trop, pas original).
  
 ### Contenu de chaque page (d'après les maquettes « actuelles »)
-- **`/` (1 accueil)** : un grand panneau `accueil` avec le `h1` « Salut, moi c'est Bastien. », 2 lignes de présentation (BUT info à l'IUT Robert Schuman, alternance chez Helfrich), un bloc « en ce moment » (petits ronds d'expérience), boutons « explorer le graphe » et « télécharger mon CV », et un emplacement pour ma **photo**. En dessous, **4 tuiles** cliquables vers les autres rubriques (graphe, projets, parcours, projet-pro), chacune avec un mini-croquis sur quadrillage et une phrase.
+- **`/` (1 accueil)** : un grand panneau `accueil` avec le `h1` « Salut, moi c'est Bastien. » (Poppins SemiBold, sur une ligne), 2 lignes de présentation (BUT info à l'IUT Robert Schuman, alternance chez Helfrich), un bloc « En ce moment » (petits ronds d'expérience), boutons « Explorer le graphe → » et « Télécharger mon CV (PDF) », et ma **photo** à droite. En dessous, **4 tuiles** cliquables vers les autres rubriques (graphe, projets, parcours, projet-pro), chacune avec un mini-croquis sur quadrillage et une phrase en **Poppins Light, centrée**.
 - **`/graphe` (2 graphe)** : panneau actif `graphe.svg — <sélection>` (barre d'outils, graphe croquis, boutons de zoom) ; colonne latérale `détail — projet` ou `détail — compétence` :
   - pour un **projet** : composants *En-tête de projet* (variante panneau) + *Infos projet* + *Compétences mobilisées*, puis boutons « voir le projet » / « jouer en ligne » ;
   - pour une **compétence** : carré + `compétence BUT`, son nom, son libellé du référentiel, puis « travaillée dans N projets » : liste des projets (photo, nom, contexte) avec la phrase qui explique le lien.
 - **`/graphe` en vue liste** (bascule `liste`) : panneau `graphe — vue liste` avec trois sections bien distinctes :
-  - `## compétences BUT · 6` : **grille de tuiles carrées** (2 colonnes), chaque tuile = carré + nom + une rangée de petits carrés (un par projet lié) + « N projets » ; la tuile sélectionnée a un contour `accent` et le fond `selected-row` ;
-  - `## projets · 6` : **lignes** avec photo ronde, nom en gras, contexte · date à droite ;
-  - `## expériences · 3` : lignes plus discrètes avec petit rond.
+  - « Compétences BUT · 6 » : **grille de tuiles carrées** (2 colonnes), chaque tuile = carré + nom + une rangée de petits carrés (un par projet lié) + « N projets » ; la tuile sélectionnée a un contour `accent` et le fond `selected-row` ;
+  - « Projets · 6 » : **lignes** avec photo ronde, nom en gras, contexte · date à droite ;
+  - « Expériences · 3 » : lignes plus discrètes avec petit rond.
   C'est la **vue liste accessible** du graphe. Le détail s'affiche à droite comme en vue graphe.
 - **`/projets` (3 projets)** : panneau `projets — 6`, titre « Projets » + une phrase (Níðhöggr et T3-T4 sont les projets imposés par l'IUT), puis une **galerie de cartes** (3 colonnes) : composant *Carte projet*.
-- **`/projets/[slug]`** : panneau actif `projets/<slug>` : fil d'Ariane, composant *En-tête de projet* (variante page), boutons « jouer en ligne » / « dépôt », capture en 21/9, « Ce que j'ai construit » (liste), « Retour d'expérience » en 3 lignes clé / texte : **ça a marché / ça a coincé / j'en garde**. Colonne latérale : panneau `en bref` (*Infos projet* + *Compétences mobilisées*, les mêmes que dans le détail du graphe) et panneau `dans le graphe` (mini-croquis du voisinage + lien « ouvrir dans le graphe »). En bas : projet précédent / suivant (avec photo).
-- **`/parcours` (4 parcours)** : **frise verticale classique**, du plus récent au plus ancien. **Aucune référence à git.** À gauche : date (mono, gras) et type (`alternance`, `stage`, `formation`, `perso`, + « · en cours »). Au centre : une ligne verticale avec un petit rond par étape (plein si en cours). À droite : titre, lieu, une phrase, tags, et les projets liés (photo + nom, cliquables). Pas de colonne de détail : tout est visible dans la frise.
+- **`/projets/[slug]`** : panneau actif `projets/<slug>` : fil d'Ariane, composant *En-tête de projet* (variante page), boutons « jouer en ligne » / « dépôt », capture en 21/9, « Ce que j'ai construit » (liste), « Retour d'expérience » en 3 lignes libellé / texte : **Ça a marché / Ça a coincé / J'en garde**. Colonne latérale : panneau `en bref` (*Infos projet* + *Compétences mobilisées*, les mêmes que dans le détail du graphe) et panneau `dans le graphe` (mini-croquis du voisinage + lien « ouvrir dans le graphe »). En bas : projet précédent / suivant (avec photo).
+- **`/parcours` (4 parcours)** : **frise verticale classique**, du plus récent au plus ancien. **Aucune référence à git.** À gauche : date (mono, gras) et type en petit libellé (« Alternance », « Stage », « Formation », « Perso », + « · en cours »). Au centre : une ligne verticale avec un petit rond par étape (plein si en cours). À droite : titre, lieu, une phrase, tags, et les projets liés (photo + nom, cliquables). Pas de colonne de détail : tout est visible dans la frise.
 - **`/projet-pro` (5 projet-pro)** : panneau `projet-pro` (`h1` « Mon projet pro », sections *Où j'en suis* / *Ce que je veux faire ensuite* / *Ce qui m'a fait avancer*) ; panneau croquis `mes compétences — où j'en suis` (3 niveaux par compétence BUT, cases hachurées en `accent`) ; colonne latérale `à faire` (cases à cocher, « trouver une alternance » déjà coché).
 - **Mobile** : les espaces de travail deviennent des onglets qui défilent horizontalement ; sur `/graphe`, la vue **liste** est affichée par défaut ; toucher un élément ouvre son détail ; les panneaux s'empilent.
  
@@ -144,7 +157,7 @@ Génériques dans `components/ui/`, propres aux projets dans `components/projets
 - **`NodeIcon`** (`ui/`) : forme d'un type d'élément (carré compétence, petit rond expérience, rond projet, ellipse sélection), plein ou vide.
 - **`ProjectHeader`** (`projets/`) : sigle + type · contexte · date + titre + résumé. Variantes `panel` (détail du graphe) et `page` (page projet, plus grand).
 - **`ProjectInfos`** (`projets/`, sur `InfoList` de `ui/`) : la liste clé / valeur (contexte, réalisé à, rôle, stack).
-- **`CompetencesMobilisees`** (`projets/`) : libellé `compétences mobilisées · N` + un bloc par compétence (carré + nom en mono gras + phrase de justification), séparés par des filets.
+- **`CompetencesMobilisees`** (`projets/`) : libellé « Compétences mobilisées · N » + un bloc par compétence (carré + nom en mono gras + phrase de justification), séparés par des filets.
 - **`ProjectCard`** (`projets/`) : carte de la galerie (capture 16/9, sigle + nom + tag « imposé », contexte · date, résumé, compétences avec leur carré).
 - **`ProjectDetail`** / **`CompetenceDetail`** (`projets/`) : panneaux `détail — projet` / `détail — compétence` du graphe.
 - **`SkillTile`**, **`SelectableRow`** / **`ListRow`** (`ui/`) : tuiles et lignes de la vue liste.
@@ -233,4 +246,3 @@ npm run lint
 Avant de considérer une tâche finie : `npm run build` doit passer sans erreur.
  
 À la fin de chaque ajout ou modification, **proposer un titre de commit** (en français, court, dans le style des commits existants : « Ajout du … »), en dernière ligne de la réponse.
- 

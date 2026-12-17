@@ -19,7 +19,7 @@ interface PaneProps {
 
 const titleVariants: Record<PaneVariant, string> = {
   default: "bg-strip text-strip-text font-normal",
-  active: "bg-accent text-on-accent font-bold",
+  active: "bg-accent text-on-accent font-semibold",
 };
 
 const bodyBackgrounds: Record<PaneVariant, Record<PaneBackground, string>> = {
@@ -67,7 +67,7 @@ function PaneTitle({ id, className, children }: PaneTitleProps) {
     <h2
       id={id}
       className={cn(
-        "m-0 flex min-h-titlebar items-center px-3 font-mono text-caption md:text-ui",
+        "m-0 flex min-h-titlebar items-center px-md font-mono text-caption md:text-ui",
         className,
       )}
     >
@@ -85,20 +85,20 @@ interface PaneBodyProps {
 
 const paddings: Record<NonNullable<PaneBodyProps["padding"]>, string> = {
   none: "",
-  sm: "p-4",
-  md: "p-4 md:p-5",
-  lg: "p-4 md:px-7 md:py-6",
+  sm: "p-md",
+  md: "p-md",
+  lg: "p-md md:p-lg",
 };
 
 /** Contenu d'un panneau, avec un rythme vertical régulier. */
 export function PaneBody({ padding = "md", className, children }: PaneBodyProps) {
-  return <div className={cn("flex flex-col gap-4", paddings[padding], className)}>{children}</div>;
+  return <div className={cn("flex flex-col gap-md", paddings[padding], className)}>{children}</div>;
 }
 
 /** Barre d'outils sous la barre de titre (bascule, filtres, légende). */
 export function PaneToolbar({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-border bg-surface px-3 py-3 md:px-4">
+    <div className="flex flex-wrap items-center gap-x-lg gap-y-sm border-b border-border bg-surface px-md py-sm">
       {children}
     </div>
   );

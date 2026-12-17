@@ -17,7 +17,7 @@ interface SelectableRowProps {
   onSelect: () => void;
 }
 
-const padding = "px-4 md:px-5";
+const padding = "px-md";
 
 /** Ligne de liste sélectionnable (vue liste du graphe, détail d'une compétence). */
 export function SelectableRow({
@@ -36,18 +36,18 @@ export function SelectableRow({
       aria-pressed={pressed}
       onClick={onSelect}
       className={cn(
-        "grid w-full cursor-pointer grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 border-b border-border py-3 text-left transition-colors rounded-theme hover:bg-selected-row",
+        "grid w-full cursor-pointer grid-cols-[auto_1fr] items-center gap-x-sm gap-y-2xs border-b border-border py-sm text-left transition-colors rounded-theme hover:bg-selected-row",
         pressed ? "bg-selected-row" : "bg-transparent",
         faded ? "text-faded" : "text-foreground",
         padded && padding,
       )}
     >
       <span className="flex">{leading}</span>
-      <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <span className="text-lead font-bold">{title}</span>
+      <span className="flex flex-wrap items-baseline justify-between gap-x-sm">
+        <span className="text-base font-semibold">{title}</span>
         {meta && <span className={cn("font-mono text-caption", !faded && "text-muted")}>{meta}</span>}
       </span>
-      {description && <span className="col-start-2 text-lead">{description}</span>}
+      {description && <span className="col-start-2 text-base">{description}</span>}
     </button>
   );
 }
@@ -65,10 +65,10 @@ export function ListRow({
   padded?: boolean;
 }) {
   return (
-    <li className={cn("flex items-center gap-3 border-b border-border py-3", padded && padding)}>
+    <li className={cn("flex items-center gap-sm border-b border-border py-sm", padded && padding)}>
       {leading}
-      <span className="flex grow flex-wrap items-baseline justify-between gap-x-3">
-        <span className="text-lead">{title}</span>
+      <span className="flex grow flex-wrap items-baseline justify-between gap-x-sm">
+        <span className="text-base">{title}</span>
         {meta && <span className="font-mono text-caption text-muted">{meta}</span>}
       </span>
     </li>
